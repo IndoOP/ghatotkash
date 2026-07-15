@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghatotkash's Study Den 🌻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root {
+  --sunflower: #F3B92B;
+  --sunflower-deep: #D9970F;
+  --sage: #92AC86;
+  --sage-deep: #5C7A55;
+  --sage-ink: #2E3B29;
+  --ice: #BFE4E2;
+  --ice-deep: #85BFBC;
+  --cream: #FBF6EA;
+  --cream-card: #FFFDF6;
+  --clay: #C97B57;
+  --blush: #F3B9AE;
+  --line: #E7DEC6;
+  --shadow: 0 10px 30px -12px rgba(46,59,41,0.18);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --text-primary: #2E3B29;
+  --text-secondary: #5C7A55;
+  --input-bg: #ffffff;
+  --border-color: #E7DEC6;
+}
+
+/* Theme Configurations & Accessibility Contrast Enhancements */
+body.theme-sunflower-sage {
+  --sunflower: #F3B92B; --sunflower-deep: #D9970F;
+  --sage: #92AC86; --sage-deep: #5C7A55; --sage-ink: #2E3B29;
+  --ice: #BFE4E2; --ice-deep: #85BFBC;
+  --cream: #FBF6EA; --cream-card: #FFFDF6;
+  --line: #E7DEC6;
+  --text-primary: #2E3B29;
+  --text-secondary: #5C7A55;
+  --input-bg: #ffffff;
+  --border-color: #E7DEC6;
+}
+
+body.theme-ocean {
+  --sunflower: #1E88E5; --sunflower-deep: #1565C0;
+  --sage: #78909C; --sage-deep: #455A64; --sage-ink: #1A237E;
+  --ice: #E0F2F1; --ice-deep: #26A69A;
+  --cream: #E1F5FE; --cream-card: #FFFFFF;
+  --line: #B0BEC5;
+  --text-primary: #0D47A1;
+  --text-secondary: #37474F;
+  --input-bg: #ffffff;
+  --border-color: #B0BEC5;
+}
+
+body.theme-midnight {
+  --sunflower: #FFD54F; --sunflower-deep: #FFB300;
+  --sage: #B39DDB; --sage-deep: #7E57C2; --sage-ink: #ffffff;
+  --ice: #F48FB1; --ice-deep: #EC407A;
+  --cream: #0F0C1B; --cream-card: #1B162E;
+  --line: #4E3E75;
+  --text-primary: #F3E5F5;
+  --text-secondary: #B39DDB;
+  --input-bg: #251D3A;
+  --border-color: #4E3E75;
+  color: #F3E5F5;
+}
+
+body.theme-midnight .card {
+  background: var(--cream-card);
+  border-color: var(--line);
+}
+body.theme-midnight input, body.theme-midnight select, body.theme-midnight textarea {
+  background: var(--input-bg);
+  color: #fff;
+  border-color: var(--line);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(243,185,43,0.08), transparent 40%),
+    radial-gradient(circle at 95% 15%, rgba(133,191,188,0.12), transparent 45%),
+    var(--cream);
+  color: var(--text-primary);
+  min-height:100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+h1,h2,h3,h4{font-family:'Fredoka', sans-serif; margin:0; font-weight:600; letter-spacing:0.2px;}
+.mono{font-family:'JetBrains Mono', monospace;}
+button{font-family:'Nunito', sans-serif; cursor:pointer; border:none;}
+input, select, textarea{font-family:'Nunito', sans-serif;}
+
+/* ---------- Layout & Navigation ---------- */
+.app{display:flex; min-height:100vh;}
+.sidebar{
+  width:260px; flex-shrink:0;
+  background: linear-gradient(180deg, var(--sage-deep), #2b3a27);
+  color:#fff; padding:26px 16px; display:flex; flex-direction:column;
+  position:sticky; top:0; height:100vh;
+  box-shadow: 4px 0 25px rgba(0,0,0,0.12);
+  z-index: 40;
+  transition: transform 0.3s ease;
+}
+.brand{display:flex; align-items:center; gap:12px; padding:0 6px 20px 6px; border-bottom: 1px solid rgba(255,255,255,0.12);}
+.brand svg{width:56px; height:56px; flex-shrink:0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));}
+.brand-text h1{font-size:1.1rem; color:#fff; line-height:1.2; font-weight: 700;}
+.brand-text span{font-size:0.75rem; color:var(--ice); opacity:0.9;}
+
+.streak-pill{
+  margin:14px 4px; background:rgba(255,255,255,0.1); border-radius:14px;
+  padding:10px 14px; display:flex; align-items:center; gap:10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.streak-pill .flame{font-size:1.4rem; filter: drop-shadow(0 2px 4px rgba(243,185,43,0.4));}
+.streak-pill .num{font-family:'Fredoka'; font-size:1.3rem; color:var(--sunflower); line-height:1;}
+.streak-pill .lbl{font-size:0.7rem; color:var(--ice); opacity:0.9; text-transform:uppercase; letter-spacing:0.5px;}
+
+nav{display:flex; flex-direction:column; gap:6px; flex:1; overflow-y:auto;}
+nav button{
+  display:flex; align-items:center; gap:12px; background:transparent; color:#eef4ec;
+  padding:11px 14px; border-radius:12px; font-size:0.92rem; font-weight:600; text-align:left;
+  transition: all 0.2s ease; opacity:0.8;
+}
+nav button svg{width:20px; height:20px; flex-shrink:0; opacity:0.85; transition: transform 0.2s;}
+nav button:hover{background:rgba(255,255,255,0.08); opacity:1; padding-left:17px;}
+nav button.active{background: var(--sunflower); color:#2f2105; opacity:1; font-weight: 800; box-shadow:0 6px 16px -4px rgba(243,185,43,0.4);}
+nav button.active svg{opacity:1; color: #2f2105; transform: scale(1.15);}
+
+.side-foot{font-size:0.72rem; color:rgba(255,255,255,0.5); padding:12px 8px 0 8px; line-height:1.5; border-top: 1px solid rgba(255,255,255,0.1);}
+
+/* Mobile Header and Drawer Navigation */
+.mobile-topbar {
+  display: none;
+  background: var(--cream-card);
+  border-bottom: 2px solid var(--border-color);
+  padding: 12px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+main{flex:1; padding:30px 38px 60px; max-width:1220px; overflow-x:hidden;}
+
+/* Topbar speech bubble responsive box */
+.topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; gap:20px; flex-wrap:wrap;}
+.greeting h2{font-size:1.85rem;}
+.greeting p{margin:4px 0 0; color:var(--text-secondary); font-weight:700; font-size:0.95rem;}
+
+.ghatot-box {
+  display:flex; align-items:center; gap:16px; background:var(--cream-card); border:2px solid var(--border-color);
+  border-radius:20px; padding:12px 18px; box-shadow:var(--shadow); max-width:480px; width:100%;
+  transition: transform 0.2s ease; cursor: pointer;
+}
+.ghatot-box:hover {
+  transform: translateY(-2px);
+}
+.ghatot-box svg{width:86px; height:86px; flex-shrink:0;}
+.speech{position:relative; font-size:0.88rem; font-weight:700; color:var(--text-primary); line-height:1.4; flex:1;}
+
+@keyframes cuteBreathing {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes earWiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.cute-ghatot {
+  animation: cuteBreathing 4s ease-in-out infinite;
+}
+.cute-ghatot:hover .wiggle-ear-left {
+  animation: earWiggle 0.6s ease-in-out;
+  transform-origin: 64px 68px;
+}
+.cute-ghatot:hover .wiggle-ear-right {
+  animation: earWiggle 0.6s ease-in-out;
+  transform-origin: 136px 68px;
+}
+
+/* ---------- Views & Components ---------- */
+.view{display:none; animation:fadein 0.25s ease-out;}
+.view.active{display:block;}
+@keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+.grid{display:grid; gap:22px;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:2fr 1fr;}
+.grid-2{grid-template-columns:1fr 1fr;}
+@media(max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--cream-card); border:2px solid var(--border-color); border-radius:var(--radius);
+  padding:22px 24px; box-shadow:var(--shadow); transition: box-shadow 0.3s;
+}
+.card:hover{box-shadow: 0 15px 35px -10px rgba(46,59,41,0.22);}
+.card h3{font-size:1.1rem; margin-bottom:16px; display:flex; align-items:center; gap:10px; font-weight:700;}
+.card h3 .dot{width:10px; height:10px; border-radius:50%;}
+
+.stat-card{text-align:left; position:relative; overflow:hidden;}
+.stat-card .big{font-family:'Fredoka'; font-size:2.1rem; line-height:1.1;}
+.stat-card .lbl{font-size:0.75rem; color:var(--text-secondary); font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-top:6px;}
+.stat-card svg.petal-bg{position:absolute; right:-14px; top:-14px; width:80px; height:80px; opacity:0.12;}
+
+.subject-tag{display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:0.75rem; padding:4px 12px; border-radius:999px; color:#fff;}
+.subj-physics{background:#85BFBC; color:#123f3c;}
+.subj-chemistry{background:#F3B92B; color:#4a3300;}
+.subj-botany{background:#5C7A55; color:#fff;}
+.subj-zoology{background:#C97B57; color:#fff;}
+
+/* Bloom Row container for tracking active study streaks */
+.bloom-row{display:flex; gap:10px; align-items:flex-end; overflow-x:auto; padding:8px 2px 2px;}
+.bloom{display:flex; flex-direction:column; align-items:center; gap:6px; min-width:38px; transform-origin: bottom center; transition: transform 0.2s;}
+.bloom:hover { transform: scale(1.1); }
+.bloom svg{width:36px; height:36px;}
+.bloom .d{font-size:0.65rem; color:var(--text-secondary); font-weight:800;}
+
+/* Pomodoro & Timers */
+.timer-wrap{display:flex; flex-direction:column; align-items:center; gap:20px; padding:10px 0 6px;}
+.timer-ring{position:relative; width:260px; height:260px;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring .bg{fill:none; stroke:rgba(231,222,198,0.4); stroke-width:14;}
+.timer-ring .fg{fill:none; stroke:var(--sunflower); stroke-width:14; stroke-linecap:round; transition:stroke-dashoffset 0.2s linear;}
+.timer-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.timer-center .time{font-family:'JetBrains Mono'; font-size:2.8rem; font-weight:700;}
+.timer-center .mode{font-size:0.85rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px; margin-top:4px;}
+.timer-controls{display:flex; gap:14px; width: 100%; justify-content: center;}
+
+.btn{padding:12px 24px; border-radius:14px; font-weight:800; font-size:0.9rem; transition:all 0.15s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.05); cursor: pointer;}
+.btn:active{transform:scale(0.96);}
+.btn-primary{background:var(--sage-deep); color:#fff; box-shadow:0 6px 18px -6px rgba(92,122,85,0.6);}
+.btn-primary:hover{background:#455c3f; box-shadow:0 8px 22px -6px rgba(92,122,85,0.8);}
+.btn-secondary{background:var(--ice); color:var(--sage-ink);}
+.btn-secondary:hover{background:var(--ice-deep);}
+.btn-ghost{background:transparent; color:var(--text-secondary); border:2px solid var(--border-color);}
+.btn-danger{background:var(--blush); color:#7a2f22; border: 1px solid rgba(122,47,34,0.15);}
+.btn-danger:hover{background:#ea9c90;}
+.btn-sm{padding:8px 16px; font-size:0.8rem; border-radius:10px;}
+
+.subject-picker{display:flex; gap:8px; flex-wrap:wrap; justify-content:center;}
+.subject-picker button{padding:8px 16px; border-radius:999px; font-weight:800; font-size:0.8rem; background:#f1ead4; color:var(--sage-ink); border:2px solid transparent; transition: all 0.15s;}
+.subject-picker button.sel{border-color:var(--sage-ink); background:var(--sunflower); font-weight: 900;}
+
+/* Lo-Fi Player Widget */
+.lofi-widget {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin: 10px 4px 18px 4px;
+}
+.theme-midnight .lofi-widget {
+  background: rgba(255,255,255,0.04);
+}
+.vinyl-disc {
+  transition: transform 12s linear infinite;
+  transform-origin: center;
+}
+.spinning {
+  animation: spinRight 6s linear infinite;
+}
+@keyframes spinRight {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.field-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+label{font-size:0.78rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;}
+input[type=number], input[type=text], input[type=date], input[type=time], select, textarea{
+  padding:10px 14px; border-radius:12px; border:2px solid var(--border-color); background:var(--input-bg); font-size:0.9rem; color:inherit;
+  transition: all 0.15s;
+}
+input:focus, select:focus, textarea:focus{outline:none; border-color:var(--sunflower); box-shadow: 0 0 0 3px rgba(243,185,43,0.2);}
+
+/* Todo components */
+.todo-item, .plan-item{display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:16px; background:var(--cream-card); border:1.5px solid var(--border-color); margin-bottom:10px; transition: all 0.2s;}
+.todo-item:hover{transform: translateX(4px); border-color: var(--sage);}
+.todo-item.done{opacity:0.55;}
+.todo-item.done .todo-text{text-decoration:line-through;}
+.checkbox{width:24px; height:24px; border-radius:8px; border:2px solid var(--sage-deep); flex-shrink:0; display:flex; align-items:center; justify-content:center; background:#fff; transition: all 0.15s; cursor: pointer;}
+.checkbox.checked{background:var(--sage-deep); border-color: var(--sage-deep);}
+.checkbox.checked::after{content:'✓'; color:#fff; font-size:14px; font-weight:900;}
+.todo-text{flex:1; font-weight:700; font-size:0.95rem;}
+.pill{font-size:0.7rem; font-weight:800; padding:4px 10px; border-radius:999px; background:var(--ice); color:var(--sage-ink);}
+.prio-high{background:var(--blush); color:#7a2f22;}
+.prio-med{background:var(--sunflower); color:#4a3300;}
+.prio-low{background:var(--ice); color:#123f3c;}
+.icon-btn{background:transparent; color:#c75c57; opacity:0.6; font-size:1.2rem; padding:4px; transition: opacity 0.15s, transform 0.15s;}
+.icon-btn:hover{opacity:1; transform: scale(1.15);}
+
+.add-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; align-items:center;}
+.add-row input[type=text]{flex:1; min-width:180px;}
+
+table{width:100%; border-collapse:collapse; font-size:0.88rem;}
+th{text-align:left; padding:11px 12px; color:var(--text-secondary); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; border-bottom:2px solid var(--border-color);}
+td{padding:12px; border-bottom:1px solid var(--border-color);}
+tr:last-child td{border-bottom:none;}
+
+.empty-state{text-align:center; padding:40px 10px; color:var(--text-secondary);}
+.empty-state svg{width:80px; height:80px; opacity:0.4; margin:0 auto 12px;}
+.empty-state p{font-weight:700; font-size:0.92rem;}
+
+.chart-box{position:relative; height:240px;}
+.chart-box.tall{height:290px;}
+
+.badge-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:16px;}
+.badge{background:var(--cream-card); border:2px solid var(--border-color); border-radius:18px; padding:18px 12px; text-align:center; transition:all 0.2s;}
+.badge:hover{transform: translateY(-4px); border-color: var(--sunflower);}
+.badge.locked{opacity:0.35; filter:grayscale(0.85);}
+.badge.locked:hover{transform: none;}
+.badge svg{width:48px; height:48px; margin:0 auto 10px;}
+.badge .name{font-size:0.8rem; font-weight:800;}
+.badge .req{font-size:0.68rem; color:var(--text-secondary); margin-top:2px;}
+
+.calendar-week{display:grid; grid-template-columns:repeat(7,1fr); gap:8px;}
+.cal-cell{background:var(--cream-card); border:2px solid var(--border-color); border-radius:14px; min-height:110px; padding:10px; font-size:0.75rem; display: flex; flex-direction: column;}
+.cal-cell .cal-date{font-weight:800; color:var(--text-secondary); font-size:0.75rem; margin-bottom:6px; padding-bottom:4px; border-bottom: 1px dashed var(--border-color);}
+.cal-block-list {flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto;}
+.cal-block{background:var(--ice); border-radius:8px; padding:4px 8px; font-weight:700; font-size:0.68rem; border-left: 3px solid var(--ice-deep); position: relative; color: var(--sage-ink); margin-bottom: 3px;}
+.cal-block .delete-block {position: absolute; right: 4px; top: 2px; cursor: pointer; opacity: 0; transition: opacity 0.15s; font-weight: 900;}
+.cal-block:hover .delete-block {opacity: 0.6;}
+.cal-block .delete-block:hover {opacity: 1; color: red;}
+
+/* Custom Modal style for clean replacements of alerts and prompts */
+.custom-modal{
+  position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center; z-index:100; padding:20px;
+  backdrop-filter: blur(5px);
+}
+.custom-modal.active{display:flex !important;}
+.modal-content{
+  background:var(--cream-card); border:3px solid var(--border-color); border-radius:24px; padding:28px; max-width:440px; width:100%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes pop{from{transform:scale(0.85); opacity:0;} to{transform:scale(1); opacity:1;}}
+
+/* Notifications toast */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 200;
+}
+.toast {
+  background: var(--sage-ink); color: #fff; padding: 12px 20px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--sunflower);
+  animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes slideIn{from{transform:translateY(50px) scale(0.9); opacity:0;} to{transform:translateY(0) scale(1); opacity:1;}}
+
+::-webkit-scrollbar{height:8px; width:8px;}
+::-webkit-scrollbar-thumb{background:var(--sage); border-radius:8px;}
+
+.sunflower-divider{display:flex; align-items:center; gap:6px; margin:12px 0 18px; opacity:0.85;}
+.sunflower-divider svg{width:24px; height:24px;}
+.sunflower-divider .line{flex:1; height:2px; background:repeating-linear-gradient(90deg, var(--sage) 0 6px, transparent 6px 11px);}
+
+@media(max-width:820px){
+  .app{flex-direction:column;}
+  .mobile-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sidebar{
+    width:280px; height:100vh; position:fixed; top:0; left:0;
+    transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .side-foot, .streak-pill{display:flex;}
+  main{padding:20px; width:100%;}
+  
+  .topbar {margin-bottom:16px; flex-direction:column; align-items:stretch;}
+  .greeting {text-align:center;}
+  .ghatot-box {max-width:100%;}
+  
+  .calendar-week {
+    display:flex; overflow-x:auto; gap:8px; padding-bottom:12px;
+    scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  }
+  .cal-cell {
+    min-width:150px; flex-shrink:0;
+  }
+}
+</style>
+</head>
+<body class="theme-sunflower-sage">
+
+<!-- ===== SVG SYMBOL LIBRARY ===== -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+
+<symbol id="sunflower-full" viewBox="0 0 100 130">
+  <path d="M50 70 L50 122" stroke="#5C7A55" stroke-width="5" stroke-linecap="round"/>
+  <path d="M50 100 C 38 96, 30 104, 26 114" stroke="#5C7A55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M50 90 C 62 86, 70 94, 74 104" stroke="#5C7A55" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g>
+    <g id="petals-full">
+      <ellipse cx="50" cy="18" rx="9" ry="19" fill="#F3B92B"/>
+    </g>
+    <use href="#petals-full" transform="rotate(30 50 48)"/>
+    <use href="#petals-full" transform="rotate(60 50 48)"/>
+    <use href="#petals-full" transform="rotate(90 50 48)"/>
+    <use href="#petals-full" transform="rotate(120 50 48)"/>
+    <use href="#petals-full" transform="rotate(150 50 48)"/>
+    <use href="#petals-full" transform="rotate(180 50 48)"/>
+    <use href="#petals-full" transform="rotate(210 50 48)"/>
+    <use href="#petals-full" transform="rotate(240 50 48)"/>
+    <use href="#petals-full" transform="rotate(270 50 48)"/>
+    <use href="#petals-full" transform="rotate(300 50 48)"/>
+    <use href="#petals-full" transform="rotate(330 50 48)"/>
+  </g>
+  <circle cx="50" cy="48" r="20" fill="#8A5A2B"/>
+  <circle cx="50" cy="48" r="20" fill="url(#seedPattern)"/>
+</symbol>
+
+<pattern id="seedPattern" width="6" height="6" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="1.3" fill="#6E4520"/>
+</pattern>
+
+<symbol id="sunflower-wilt" viewBox="0 0 100 130">
+  <path d="M50 70 L50 122" stroke="#B7AE8C" stroke-width="5" stroke-linecap="round"/>
+  <g opacity="0.55">
+    <g id="petals-wilt">
+      <path d="M50 30 Q42 20 50 12 Q58 20 50 30" fill="#D8CDA0"/>
+    </g>
+    <use href="#petals-wilt" transform="rotate(45 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(90 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(135 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(180 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(225 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(270 50 48)"/>
+    <use href="#petals-wilt" transform="rotate(315 50 48)"/>
+  </g>
+  <circle cx="50" cy="48" r="16" fill="#A99873"/>
+</symbol>
+
+<symbol id="sunflower-bud" viewBox="0 0 100 130">
+  <path d="M50 70 L50 122" stroke="#92AC86" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="50" cy="55" rx="13" ry="18" fill="#92AC86"/>
+  <ellipse cx="50" cy="55" rx="8" ry="13" fill="#7C9A6F"/>
+</symbol>
+
+<symbol id="petal-motif" viewBox="0 0 40 40">
+  <circle cx="20" cy="20" r="6" fill="#8A5A2B"/>
+  <g fill="#F3B92B">
+    <ellipse cx="20" cy="7" rx="3.4" ry="7"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(51 20 20)"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(102 20 20)"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(153 20 20)"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(204 20 20)"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(255 20 20)"/>
+    <ellipse cx="20" cy="7" rx="3.4" ry="7" transform="rotate(306 20 20)"/>
+  </g>
+</symbol>
+
+<!-- ADORABLE EXPRESSIVE CHIBI ELEPHANT (GHATOTKASH) -->
+<symbol id="ghatotkash" viewBox="0 0 200 200">
+  <g class="cute-ghatot">
+    <!-- Cozy Backdrop light glow -->
+    <circle cx="100" cy="115" r="75" fill="rgba(243,185,43,0.12)" />
+    <!-- Dynamic Soft Shadow -->
+    <ellipse cx="100" cy="172" rx="55" ry="12" fill="rgba(46,59,41,0.15)" />
+
+    <!-- Floppy Big Ears (With wiggle support classes) -->
+    <g class="wiggle-ear-left">
+      <!-- Outer Ear Left -->
+      <path d="M 64 68 C 12 42, -10 115, 56 130 C 56 130, 64 105, 64 68 Z" fill="#8FA482" stroke="#4B6340" stroke-width="3" stroke-linejoin="round" />
+      <!-- Inner Ear Left (Blushing Cozy Pink) -->
+      <path d="M 52 78 C 22 60, 10 98, 48 112 C 48 112, 54 98, 54 78 Z" fill="#F6B2AC" opacity="0.9" />
+    </g>
+
+    <g class="wiggle-ear-right">
+      <!-- Outer Ear Right -->
+      <path d="M 136 68 C 188 42, 210 115, 144 130 C 144 130, 136 105, 136 68 Z" fill="#8FA482" stroke="#4B6340" stroke-width="3" stroke-linejoin="round" />
+      <!-- Inner Ear Right -->
+      <path d="M 148 78 C 178 60, 190 98, 152 112 C 152 112, 146 98, 146 78 Z" fill="#F6B2AC" opacity="0.9" />
+    </g>
+
+    <!-- Chubby Baby Elephant Body -->
+    <ellipse cx="100" cy="132" rx="46" ry="34" fill="#92AC86" stroke="#4B6340" stroke-width="3" />
+
+    <!-- Cute Stubby Legs -->
+    <g id="stubby-feet">
+      <!-- Front Left foot -->
+      <rect x="72" y="152" width="22" height="22" rx="7" fill="#8FA482" stroke="#4B6340" stroke-width="2.5" />
+      <circle cx="77" cy="168" r="2" fill="#fff" />
+      <circle cx="83" cy="170" r="2" fill="#fff" />
+      <circle cx="89" cy="168" r="2" fill="#fff" />
+
+      <!-- Front Right foot -->
+      <rect x="106" y="152" width="22" height="22" rx="7" fill="#8FA482" stroke="#4B6340" stroke-width="2.5" />
+      <circle cx="111" cy="168" r="2" fill="#fff" />
+      <circle cx="117" cy="170" r="2" fill="#fff" />
+      <circle cx="123" cy="168" r="2" fill="#fff" />
+    </g>
+
+    <!-- Super Round Cute Face Head -->
+    <ellipse cx="100" cy="98" rx="42" ry="36" fill="#92AC86" stroke="#4B6340" stroke-width="3" />
+
+    <!-- Giant Anime Sparkling Eyes (Increases cuteness by 10x!) -->
+    <g id="sparkle-eyes">
+      <!-- Left Eye -->
+      <circle cx="80" cy="94" r="8" fill="#1C2419" />
+      <circle cx="77.5" cy="91" r="3" fill="#ffffff" /> <!-- Big highlight -->
+      <circle cx="82.5" cy="97" r="1.5" fill="#ffffff" /> <!-- Minor sparkle -->
+
+      <!-- Right Eye -->
+      <circle cx="120" cy="94" r="8" fill="#1C2419" />
+      <circle cx="117.5" cy="91" r="3" fill="#ffffff" /> <!-- Big highlight -->
+      <circle cx="122.5" cy="97" r="1.5" fill="#ffffff" /> <!-- Minor sparkle -->
+    </g>
+
+    <!-- Super Soft Blush Cheeks -->
+    <g id="blushing-cheeks">
+      <ellipse cx="68" cy="106" rx="8" ry="5.5" fill="#FFA69E" opacity="0.85" />
+      <ellipse cx="132" cy="106" rx="8" ry="5.5" fill="#FFA69E" opacity="0.85" />
+    </g>
+
+    <!-- Cute Shiny White Tusks -->
+    <g id="chibi-tusks">
+      <path d="M 83 105 Q 78 116 85 116 Q 88 105 88 105" fill="#ffffff" stroke="#4B6340" stroke-width="1.5" />
+      <path d="M 117 105 Q 122 116 115 116 Q 112 105 112 105" fill="#ffffff" stroke="#4B6340" stroke-width="1.5" />
+    </g>
+
+    <!-- PERFECTLY VISIBLE, CURLY CHUBBY TRUNK (Super Cozy!) -->
+    <g id="cute-curly-trunk">
+      <!-- Base of trunk starting between eyes, looping down and curling to the right cutely -->
+      <path d="M 94 102 C 92 128, 105 142, 114 136 Q 120 132, 113 126 Q 106 122, 104 128 Q 102 135, 112 135 C 102 138, 100 125, 100 102 Z" 
+            fill="#8FA482" 
+            stroke="#4B6340" 
+            stroke-width="3" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" />
+    </g>
+
+    <!-- Accessory: Cozy Sunflower on Ear -->
+    <g transform="translate(118, 54) scale(0.65)">
+      <!-- Petals -->
+      <ellipse cx="20" cy="20" rx="4" ry="12" fill="#F3B92B"/>
+      <ellipse cx="20" cy="20" rx="4" ry="12" fill="#F3B92B" transform="rotate(45 20 20)"/>
+      <ellipse cx="20" cy="20" rx="4" ry="12" fill="#F3B92B" transform="rotate(90 20 20)"/>
+      <ellipse cx="20" cy="20" rx="4" ry="12" fill="#F3B92B" transform="rotate(135 20 20)"/>
+      <!-- Core -->
+      <circle cx="20" cy="20" r="6" fill="#6E4520"/>
+    </g>
+
+    <!-- dynamic wearable costumes -->
+    <g id="skin-crown" style="display:none;">
+      <!-- Scholar Gold Crown (Unlocked with 3-day active streak) -->
+      <path d="M 82 66 L 86 52 L 93 58 L 100 45 L 107 58 L 114 52 L 118 66 Z" fill="#F3B92B" stroke="#D9970F" stroke-width="2" />
+      <circle cx="100" cy="44" r="2.5" fill="#c75c57" />
+      <circle cx="86" cy="51" r="1.5" fill="#85BFBC" />
+      <circle cx="114" cy="51" r="1.5" fill="#85BFBC" />
+      <rect x="85" y="63" width="30" height="4" fill="#D9970F" rx="1" />
+    </g>
+
+    <g id="skin-coat" style="display:none;">
+      <!-- Physician's White Coat (Unlocked with 10 cumulative study hours) -->
+      <path d="M 68 132 L 85 160 L 100 146 L 115 160 L 132 132 L 122 123 L 100 133 L 78 123 Z" fill="#ffffff" stroke="#aabdb7" stroke-width="2" />
+      <!-- Heart doctor stethoscope accessory -->
+      <path d="M 86 128 C 86 148, 114 148, 114 128" stroke="#4c566a" stroke-width="2" fill="none" />
+      <path d="M 100 146 L 100 154" stroke="#4c566a" stroke-width="2" />
+      <circle cx="100" cy="156" r="3.5" fill="#c75c57" />
+    </g>
+
+    <g id="skin-glasses" style="display:none;">
+      <!-- Scholar Black Nerd Glasses (Unlocked with 5 completed checklist items) -->
+      <rect x="71" y="87" width="22" height="15" rx="4" fill="none" stroke="#2c3e50" stroke-width="3" />
+      <rect x="107" y="87" width="22" height="15" rx="4" fill="none" stroke="#2c3e50" stroke-width="3" />
+      <line x1="93" y1="94" x2="107" y2="94" stroke="#2c3e50" stroke-width="3" />
+    </g>
+  </g>
+</symbol>
+
+<symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="5" rx="2" fill="currentColor"/><rect x="13" y="10" width="8" height="11" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor"/></symbol>
+<symbol id="icon-pomodoro" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5l4 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-timer" viewBox="0 0 24 24"><path d="M6 3h12M12 3v4M5 21c0-5 3-7 7-7s7 2 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="icon-planner" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-todo" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="0" /></symbol>
+<symbol id="icon-tests" viewBox="0 0 24 24"><path d="M9 2h6v5l5 11a2 2 0 01-2 3H6a2 2 0 01-2-3l5-11V2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 3h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-streak" viewBox="0 0 24 24"><path d="M12 2c1 4-3 5-3 9a3 3 0 006 0c0-1-1-2-1-2 2 1 3 4 3 6a5 5 0 01-10 0c0-6 5-7 5-13z" fill="currentColor"/></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+
+<symbol id="badge-flame" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#F3B92B"/><path d="M22 8c2 6-4 7-4 13a4 4 0 008 0c0-1.4-1.4-2.8-1.4-2.8 2.8 1.4 4.2 5.6 4.2 8.4a7 7 0 01-14 0c0-9 7-9.8 7-18.6z" fill="#fff"/></symbol>
+<symbol id="badge-book" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#85BFBC"/><path d="M12 12h8a3 3 0 013 3v15a2 2 0 00-2-2H12z" fill="#fff"/><path d="M32 12h-8a3 3 0 00-3 3v15a2 2 0 012-2h9z" fill="#fff" opacity="0.85"/></symbol>
+<symbol id="badge-target" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#C97B57"/><circle cx="22" cy="22" r="11" fill="#fff"/><circle cx="22" cy="22" r="6.5" fill="#C97B57"/><circle cx="22" cy="22" r="2.4" fill="#fff"/></symbol>
+<symbol id="badge-sun" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5C7A55"/><use href="#petal-motif" x="4" y="4" width="36" height="36"/></symbol>
+
+<symbol id="empty-icon" viewBox="0 0 100 130"><use href="#sunflower-bud"/></symbol>
+</defs>
+</svg>
+
+<!-- Audio Loop elements for Lo-Fi playbacks -->
+<audio id="lofiAudio" src="lofi.mp3" loop></audio>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Custom Confirmation Dialog Modals -->
+<div class="custom-modal" id="customAlertModal">
+  <div class="modal-content">
+    <h3 id="alertTitle" class="text-xl font-bold mb-2">Notification</h3>
+    <p id="alertMessage" class="text-sm text-gray-600 mb-6"></p>
+    <div class="flex justify-end gap-3">
+      <button class="btn btn-secondary btn-sm" onclick="closeAlertModal()">Got it!</button>
+    </div>
+  </div>
+</div>
+
+<div class="custom-modal" id="customConfirmModal">
+  <div class="modal-content">
+    <h3 id="confirmTitle" class="text-xl text-red-700 font-bold mb-2">Confirmation Required</h3>
+    <p id="confirmMessage" class="text-sm text-gray-600 mb-6"></p>
+    <div class="flex justify-end gap-3">
+      <button class="btn btn-secondary btn-sm" id="confirmCancelBtn">No, cancel</button>
+      <button class="btn btn-danger btn-sm" id="confirmOkBtn">Yes, confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Onboarding Modal for First Time Users (Wired correctly to appear on initial load) -->
+<div class="custom-modal" id="onboardingModal">
+  <div class="modal-content max-w-md">
+    <div class="text-center mb-4">
+      <svg class="mx-auto w-24 h-24 mb-2"><use href="#ghatotkash"/></svg>
+      <h2 class="text-2xl font-bold">Welcome to the Study Den!</h2>
+      <p class="text-xs text-emerald-700 font-bold mt-1">Your premium companion-led NEET Prep station 🌻</p>
+    </div>
+    <div class="space-y-4 mb-6">
+      <div>
+        <label class="block text-xs font-bold mb-1">What is your name, Future Doctor?</label>
+        <input type="text" id="onboardName" placeholder="Enter your name..." class="w-full text-base p-3 border rounded-xl" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Select Companion Color Theme</label>
+        <select id="onboardTheme" class="w-full text-sm p-3 border rounded-xl">
+          <option value="theme-sunflower-sage">🌻 Sunflower & Sage (Traditional)</option>
+          <option value="theme-ocean">🌊 Ocean Breeze (Fresh)</option>
+          <option value="theme-midnight">🌌 Velvet Midnight (Dark Mode)</option>
+        </select>
+      </div>
+    </div>
+    <div class="flex justify-end">
+      <button class="btn btn-primary w-full py-3" onclick="saveOnboarding()">Let's Study together!</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Mobile Utility Bar (Instead of sliding horizontal layout) -->
+  <header class="mobile-topbar w-full">
+    <button id="mobileMenuBtn" class="p-2 text-2xl focus:outline-none">
+      <!-- 3 Lines Hamburger Svg -->
+      <svg class="w-6 h-6 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+    <h1 class="font-bold text-lg" id="mobileHeaderTitle">Ghatotkash's Study Den</h1>
+    <div class="flex items-center gap-2">
+      <!-- Mini quick toggles -->
+      <button id="mobileMusicToggle" class="p-2 text-xl">🎵</button>
+    </div>
+  </header>
+
+  <!-- Sidebar (With Slideout Drawer rules on Mobile screenwidths) -->
+  <aside class="sidebar" id="sidebarNav">
+    <div class="brand">
+      <svg><use href="#ghatotkash"/></svg>
+      <div class="brand-text">
+        <h1 id="sidebarTitle">Ghatotkash's Study Den</h1>
+        <span>NEET Prep HQ 🌻</span>
+      </div>
+    </div>
+
+    <!-- Active Streaks stats -->
+    <div class="streak-pill">
+      <span class="flame">🔥</span>
+      <div>
+        <div class="num" id="sidebarStreak">0</div>
+        <div class="lbl">day streak</div>
+      </div>
+    </div>
+
+    <nav>
+      <button data-view="dashboard" class="active"><svg><use href="#icon-dashboard"/></svg>Dashboard</button>
+      <button data-view="pomodoro"><svg><use href="#icon-pomodoro"/></svg>Pomodoro</button>
+      <button data-view="stopwatch"><svg><use href="#icon-timer"/></svg>Study Timer</button>
+      <button data-view="planner"><svg><use href="#icon-planner"/></svg>Planner</button>
+      <button data-view="todo"><svg><use href="#icon-todo"/></svg>To-Do List</button>
+      <button data-view="tests"><svg><use href="#icon-tests"/></svg>Test Tracker</button>
+      <button data-view="streaks"><svg><use href="#icon-streak"/></svg>Streaks</button>
+      <button data-view="settings"><svg><use href="#icon-settings"/></svg>Settings</button>
+    </nav>
+
+    <!-- Ambient Lofi Music Station -->
+    <div class="lofi-widget">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center relative overflow-hidden flex-shrink-0">
+          <svg class="w-8 h-8 text-amber-900 vinyl-disc" id="musicDisc" viewBox="0 0 100 100">
+            <use href="#petal-motif" x="30" y="30" width="40" height="40"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[11px] font-bold tracking-wide text-white uppercase opacity-75">Cozy Lofi Station</p>
+          <p class="text-xs font-bold text-yellow-300 truncate" id="currentTrackLabel">lofi.mp3 (Paused)</p>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center gap-2">
+        <button id="toggleLofiBtn" class="px-3 py-1 bg-white/20 hover:bg-white/30 text-white rounded-lg text-xs font-bold flex-1 transition">Play Study Beats</button>
+        <input type="range" id="lofiVolume" min="0" max="1" step="0.05" value="0.5" class="w-16 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-yellow-400">
+      </div>
+    </div>
+
+    <div class="side-foot">Roots deep,<br>ranks high. 🐘</div>
+  </aside>
+
+  <!-- Mobile Backdrop Overlay Drawer Close Target -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-35 hidden transition-opacity duration-300"></div>
+
+  <main>
+    <div class="topbar">
+      <div class="greeting">
+        <h2 id="greetHeading">Hi there!</h2>
+        <p id="greetDate"></p>
+      </div>
+      <div class="ghatot-box animate-cozy-bounce" onclick="onMascotClick()">
+        <svg><use href="#ghatotkash"/></svg>
+        <div class="speech" id="ghatotLine">Chalo, let's crush some NEET syllabus today!</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <section class="view active" id="view-dashboard">
+      <!-- Humanized Daily Target Banner -->
+      <div class="card mb-6 border-l-8 border-l-amber-400 bg-amber-50/40 dark:bg-amber-950/20">
+        <div class="flex items-start gap-4">
+          <div class="text-3xl">🩺</div>
+          <div class="flex-1">
+            <h4 class="font-bold text-base text-amber-900 dark:text-amber-200">Ghatotkash's Progress Diagnostic</h4>
+            <p class="text-xs text-amber-800 dark:text-amber-300 mt-1">
+              Today's Focus Status Level: <strong class="text-sm text-yellow-700 dark:text-yellow-400" id="diagnosticLevel">Dreaming</strong>
+            </p>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full mt-3 overflow-hidden">
+              <div id="diagnosticBar" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1.5" id="diagnosticText">Ghatotkash is waiting with a warm cup of tea! Let's log some minutes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:20px;">
+        <div class="card stat-card">
+          <svg class="petal-bg"><use href="#petal-motif"/></svg>
+          <div class="big mono" id="statToday">0h 0m</div>
+          <div class="lbl">Studied Today</div>
+        </div>
+        <div class="card stat-card">
+          <svg class="petal-bg"><use href="#petal-motif"/></svg>
+          <div class="big mono" id="statWeek">0h 0m</div>
+          <div class="lbl">Studied This Week</div>
+        </div>
+        <div class="card stat-card">
+          <svg class="petal-bg"><use href="#petal-motif"/></svg>
+          <div class="big mono" id="statTasks">0/0</div>
+          <div class="lbl">Tasks Done Today</div>
+        </div>
+        <div class="card stat-card">
+          <svg class="petal-bg"><use href="#petal-motif"/></svg>
+          <div class="big mono" id="statStreak">0</div>
+          <div class="lbl">Current Streak</div>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:20px;">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>Time by Subject (Last 7 Days)</h3>
+          <div class="chart-box"><canvas id="chartSubjects"></canvas></div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sage)"></span>7-Day Bloom Streak</h3>
+          <div class="bloom-row" id="bloomRow7"></div>
+          <div class="sunflower-divider"><svg><use href="#sunflower-bud"/></svg><div class="line"></div></div>
+          <div style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">Best streak: <span id="bestStreakMini">0</span> days</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--ice-deep)"></span>Latest Mock Test</h3>
+          <div id="latestTestBox"></div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--clay)"></span>Today's To-Dos</h3>
+          <div id="todayTodoBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POMODORO -->
+    <section class="view" id="view-pomodoro">
+      <div class="grid grid-3">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>Pomodoro Timer</h3>
+          <div class="timer-wrap">
+            <div class="subject-picker" id="pomoSubjects"></div>
+            <div class="timer-ring">
+              <svg width="260" height="260">
+                <circle class="bg" cx="130" cy="130" r="114"/>
+                <circle class="fg" id="pomoRing" cx="130" cy="130" r="114" stroke-dasharray="716" stroke-dashoffset="0"/>
+              </svg>
+              <div class="timer-center">
+                <div class="time mono text-3xl" id="pomoTime">25:00</div>
+                <div class="mode" id="pomoMode">Focus</div>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="pomoStartBtn">Start</button>
+              <button class="btn btn-secondary" id="pomoResetBtn">Reset</button>
+              <button class="btn btn-ghost" id="pomoSkipBtn">Skip</button>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:700;">Sessions completed today: <span id="pomoCount">0</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sage)"></span>Sessions Guide</h3>
+          <div class="text-sm space-y-4">
+            <p>Work without distractions using customizable intervals. Your stats and daily bloom increments automatically update on session completion!</p>
+            <div class="border-t border-dashed border-gray-300 pt-3">
+              <p class="font-bold text-xs text-sage-deep mb-2 uppercase">Current Timer Setting Details</p>
+              <ul class="space-y-1 text-xs">
+                <li>• Focus length: <strong id="lblFocus">25</strong> mins</li>
+                <li>• Short break: <strong id="lblShort">5</strong> mins</li>
+                <li>• Long break: <strong id="lblLong">15</strong> mins</li>
+                <li>• Rounds setup: <strong id="lblRounds">4</strong></li>
+              </ul>
+              <p class="text-xs text-gray-500 mt-2">Adjust values inside the general <strong>Settings</strong> tab.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY TIMER (STOPWATCH) -->
+    <section class="view" id="view-stopwatch">
+      <div class="grid grid-3">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--ice-deep)"></span>Study Timer (Stopwatch)</h3>
+          <div class="timer-wrap">
+            <div class="subject-picker" id="swSubjects"></div>
+            <div class="timer-center" style="position:static;">
+              <div class="time mono text-5xl my-4" id="swTime">00:00:00</div>
+              <div class="mode">Elapsed</div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="swStartBtn">Start</button>
+              <button class="btn btn-secondary" id="swPauseBtn">Pause</button>
+              <button class="btn btn-ghost" id="swStopBtn">Stop &amp; Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>Today's Logged Sessions</h3>
+          <div id="swLogBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="view" id="view-planner">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--sage)"></span>Weekly Planner</h3>
+        <div class="add-row">
+          <input type="date" id="planDate">
+          <input type="time" id="planStart">
+          <input type="time" id="planEnd">
+          <select id="planSubject"></select>
+          <input type="text" id="planNote" placeholder="Note (e.g. Rotational motion revision)">
+          <button class="btn btn-primary" id="planAddBtn">Add Block</button>
+        </div>
+        <div class="field-row justify-between mb-4">
+          <div class="flex gap-2">
+            <button class="btn btn-ghost btn-sm" id="planPrevWeek">← Prev Week</button>
+            <button class="btn btn-ghost btn-sm" id="planNextWeek">Next Week →</button>
+          </div>
+          <span style="font-weight:800; color:var(--text-secondary); font-size:0.9rem;" id="planWeekLabel"></span>
+        </div>
+        <div class="calendar-week" id="planCalendar"></div>
+      </div>
+    </section>
+
+    <!-- TO-DO LIST -->
+    <section class="view" id="view-todo">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--clay)"></span>To-Do List</h3>
+        <div class="add-row">
+          <input type="text" id="todoText" placeholder="What needs to get done?">
+          <select id="todoSubject"></select>
+          <select id="todoPriority">
+            <option value="high">High Priority</option>
+            <option value="med" selected>Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <input type="date" id="todoDue">
+          <button class="btn btn-primary" id="todoAddBtn">Add Task</button>
+        </div>
+        <div id="todoList"></div>
+      </div>
+    </section>
+
+    <!-- TEST TRACKER -->
+    <section class="view" id="view-tests">
+      <div class="grid grid-3">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>Log a Mock Test</h3>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div><label>Test Name</label><br><input type="text" id="testName" placeholder="e.g. Allen Full Test 4" style="width:100%"></div>
+            <div><label>Date</label><br><input type="date" id="testDate" style="width:100%"></div>
+            <div><label>Full Marks (flexible)</label><br><input type="number" id="testFull" placeholder="e.g. 720" style="width:100%"></div>
+            <div class="grid grid-2" style="gap:10px;">
+              <div><label>Physics</label><br><input type="number" id="testPhysics" style="width:100%"></div>
+              <div><label>Chemistry</label><br><input type="number" id="testChemistry" style="width:100%"></div>
+              <div><label>Botany</label><br><input type="number" id="testBotany" style="width:100%"></div>
+              <div><label>Zoology</label><br><input type="number" id="testZoology" style="width:100%"></div>
+            </div>
+            <button class="btn btn-primary" id="testAddBtn">Save Test</button>
+          </div>
+        </div>
+        <div class="card" style="grid-column:span 1;">
+          <h3><span class="dot" style="background:var(--sage)"></span>Score Trend</h3>
+          <div class="chart-box tall"><canvas id="chartTrend"></canvas></div>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--ice-deep)"></span>Subject-wise Average (%)</h3>
+          <div class="chart-box"><canvas id="chartSubjAvg"></canvas></div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--clay)"></span>Test History</h3>
+          <div id="testHistoryBox" style="max-height:300px; overflow:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STREAKS & ACHIEVEMENT UNLOCKS -->
+    <section class="view" id="view-streaks">
+      <div class="grid grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>Current Streak</h3>
+          <div class="big mono text-5xl font-bold" id="streakCurrentBig">0 days</div>
+          <p style="margin:6px 0 0; font-weight:700; color:var(--text-secondary); font-size:0.85rem;">Best ever: <span id="streakBestBig">0</span> days</p>
+          <p class="text-xs text-amber-600 mt-2 font-bold" id="streakSettingBanner">Target: Must study at least 2.0 hours daily to count.</p>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sage)"></span>30-Day Sunflower Field</h3>
+          <div class="bloom-row" id="bloomRow30" style="flex-wrap:wrap;"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--ice-deep)"></span>Accomplishments &amp; Wearables</h3>
+        <p class="text-xs text-gray-500 mb-4">Milestones automatically unlock customizable items and outfits for Ghatotkash to wear!</p>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS & CUSTOMIZATION -->
+    <section class="view" id="view-settings">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--sunflower)"></span>General Settings</h3>
+          <div class="space-y-4">
+            <div>
+              <label>Aspirant's Name</label><br>
+              <input type="text" id="setUserName" placeholder="Future Doctor" style="width:100%">
+            </div>
+            <div>
+              <label>App Theme</label><br>
+              <select id="setTheme" style="width:100%" onchange="changeTheme(this.value)">
+                <option value="theme-sunflower-sage">🌻 Sunflower &amp; Sage (Traditional)</option>
+                <option value="theme-ocean">🌊 Ocean Breeze (Fresh)</option>
+                <option value="theme-midnight">🌌 Velvet Midnight (Dark Mode)</option>
+              </select>
+            </div>
+            <!-- Dynamic Streak Target Setting -->
+            <div>
+              <label>Daily Streak Threshold (Hours)</label><br>
+              <p class="text-[11px] text-gray-500 mb-1">Set the minimum hours you must study each day for the day to count toward your streak.</p>
+              <input type="number" id="setStreakTargetHours" step="0.5" min="0.1" max="24" style="width:100%">
+            </div>
+            <div class="grid grid-2 gap-3">
+              <div>
+                <label>Focus Time (min)</label>
+                <input type="number" id="genSetFocus" min="1" max="120" style="width:100%">
+              </div>
+              <div>
+                <label>Short Break (min)</label>
+                <input type="number" id="genSetShort" min="1" max="60" style="width:100%">
+              </div>
+              <div>
+                <label>Long Break (min)</label>
+                <input type="number" id="genSetLong" min="1" max="90" style="width:100%">
+              </div>
+              <div>
+                <label>Rounds Count</label>
+                <input type="number" id="genSetRounds" min="1" max="12" style="width:100%">
+              </div>
+            </div>
+            <div>
+              <label>Sound Effects</label>
+              <div class="flex items-center gap-2 mt-1">
+                <input type="checkbox" id="setSoundsEnabled" checked class="w-5 h-5 accent-emerald-600">
+                <span class="text-xs font-bold">Play study alarm &amp; button click sounds</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveGeneralSettings()">Save Configurations</button>
+          </div>
+        </div>
+
+        <div class="card flex flex-col justify-between">
+          <div>
+            <h3><span class="dot" style="background:var(--clay)"></span>Data Portability &amp; Safety</h3>
+            <p class="text-xs text-gray-500 mb-4">Export or import your complete progress data as a safety backup to transfer devices easily.</p>
+            
+            <div class="space-y-3 mb-6">
+              <button class="btn btn-secondary w-full text-left" onclick="exportData()">📤 Export Data to Clipboard</button>
+              
+              <div>
+                <label class="text-xs">Import Data (Paste state JSON here)</label>
+                <textarea id="importArea" rows="3" class="w-full text-xs font-mono mt-1 p-2 border rounded-lg text-black" placeholder='{"sessions": [], "tasks": [], ...}'></textarea>
+                <button class="btn btn-ghost btn-sm mt-2" onclick="importData()">📥 Parse &amp; Restore Data</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-red-200 pt-4 mt-4">
+            <h4 class="text-red-700 font-bold text-sm mb-1">Danger Zone</h4>
+            <p class="text-xs text-gray-400 mb-2">Resetting removes all completed pomodoros, test schedules, logs and resets your streaks completely.</p>
+            <button class="btn btn-danger btn-sm" onclick="triggerClearState()">Clear All Local Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ================= SOUND SYSTEM (Retro Synth) ================= */
+function playChime(type) {
+  if (!state.settings || !state.settings.soundsEnabled) return;
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } else if (type === 'success') {
+      const now = audioCtx.currentTime;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+      osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+      osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+      gainNode.gain.setValueAtTime(0.15, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+      osc.start();
+      osc.stop(now + 0.5);
+    } else if (type === 'warn') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+      gainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.2);
+    }
+  } catch (e) {
+    console.warn("Audio Context blocked:", e);
+  }
+}
+
+/* ================= LO-FI AUDIO INTEGRATION ================= */
+const lofiAudio = document.getElementById('lofiAudio');
+const toggleLofiBtn = document.getElementById('toggleLofiBtn');
+const lofiVolume = document.getElementById('lofiVolume');
+const musicDisc = document.getElementById('musicDisc');
+const currentTrackLabel = document.getElementById('currentTrackLabel');
+const mobileMusicToggle = document.getElementById('mobileMusicToggle');
+let isLofiPlaying = false;
+
+function toggleLofiMusic() {
+  if (isLofiPlaying) {
+    lofiAudio.pause();
+    isLofiPlaying = false;
+    toggleLofiBtn.textContent = 'Play Study Beats';
+    currentTrackLabel.textContent = 'lofi.mp3 (Paused)';
+    musicDisc.classList.remove('spinning');
+    mobileMusicToggle.textContent = '🔇';
+  } else {
+    lofiAudio.play().then(() => {
+      isLofiPlaying = true;
+      toggleLofiBtn.textContent = 'Pause Music';
+      currentTrackLabel.textContent = 'lofi.mp3 (Playing)';
+      musicDisc.classList.add('spinning');
+      mobileMusicToggle.textContent = '🎵';
+    }).catch(err => {
+      showCustomAlert("Playback Blocked", "Please interact with the page first or make sure 'lofi.mp3' is present in your folder.");
+    });
+  }
+}
+
+toggleLofiBtn.addEventListener('click', toggleLofiMusic);
+mobileMusicToggle.addEventListener('click', toggleLofiMusic);
+
+lofiVolume.addEventListener('input', (e) => {
+  lofiAudio.volume = e.target.value;
+});
+
+/* ================= STREAMING_CHUNK: Integrating confirmation modals... */
+/* ================= CUSTOM DIALOGS ================= */
+let confirmOkAction = null;
+function showCustomAlert(title, message) {
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertMessage').textContent = message;
+  document.getElementById('customAlertModal').classList.add('active');
+  playChime('warn');
+}
+function closeAlertModal() {
+  document.getElementById('customAlertModal').classList.remove('active');
+}
+function showCustomConfirm(title, message, onOk) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = message;
+  confirmOkAction = onOk;
+  document.getElementById('customConfirmModal').classList.add('active');
+}
+document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+  document.getElementById('customConfirmModal').classList.remove('active');
+});
+document.getElementById('confirmOkBtn').addEventListener('click', () => {
+  document.getElementById('customConfirmModal').classList.remove('active');
+  if (confirmOkAction) {
+    confirmOkAction();
+    confirmOkAction = null;
+  }
+});
+
+/* ================= TOASTS ================= */
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>🌻</span> <span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(-20px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+/* ================= STREAMING_CHUNK: Setup state parameters and time zone logic... */
+/* ================= STATE & LOGICAL STRUCTURES ================= */
+const SUBJECTS = [
+  {id:'physics', name:'Physics', cls:'subj-physics'},
+  {id:'chemistry', name:'Chemistry', cls:'subj-chemistry'},
+  {id:'botany', name:'Botany', cls:'subj-botany'},
+  {id:'zoology', name:'Zoology', cls:'subj-zoology'}
+];
+
+const DEFAULT_STATE = {
+  userName: '',
+  theme: 'theme-sunflower-sage',
+  sessions: [],   
+  tasks: [],      
+  planBlocks: [], 
+  tests: [],      
+  streak: {current:0, best:0, lastActiveDate:null, activeDates:[]},
+  settings: {focus:25, short:5, long:15, rounds:4, soundsEnabled: true, streakTargetHours: 2.0},
+  unlockedSkins: ['standard']
+};
+
+/* Timezone Fix: Strictly evaluate and build clean local offsets */
+function formatLocalDate(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function parseLocalDate(isoString) {
+  const parts = isoString.split('-');
+  return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+}
+
+function todayISO(){ 
+  return formatLocalDate(new Date()); 
+}
+
+function dateMinusDays(isoStr, n){
+  const d = parseLocalDate(isoStr);
+  d.setDate(d.getDate() - n);
+  return formatLocalDate(d);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('ghatot_state');
+    if(!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    
+    let merged = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+    if (!merged.settings) merged.settings = structuredClone(DEFAULT_STATE.settings);
+    // Backward compatibility for streak target hours
+    if (merged.settings.streakTargetHours === undefined) {
+      merged.settings.streakTargetHours = 2.0;
+    }
+    return merged;
+  } catch(e) {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+let state = loadState();
+
+function saveState() { 
+  localStorage.setItem('ghatot_state', JSON.stringify(state)); 
+  updateActiveSkins();
+}
+
+function subjectMeta(id){ return SUBJECTS.find(s=>s.id===id) || SUBJECTS[0]; }
+
+/* ================= STREAMING_CHUNK: Handling skin unlocks and achievements... */
+/* ================= MASCOT WEARABLE SKINS ================= */
+function updateActiveSkins() {
+  const totalMinutes = state.sessions.reduce((a,s)=>a+s.minutes,0);
+  const streakNow = currentStreakDisplay();
+  const completedTasks = state.tasks.filter(t=>t.done).length;
+
+  const skinCrown = document.getElementById('skin-crown');
+  const skinCoat = document.getElementById('skin-coat');
+  const skinGlasses = document.getElementById('skin-glasses');
+
+  if (skinCrown) {
+    if (streakNow >= 3 || state.streak.best >= 3) {
+      skinCrown.style.display = 'block';
+    } else {
+      skinCrown.style.display = 'none';
+    }
+  }
+
+  if (skinCoat) {
+    if (totalMinutes >= 600) { 
+      skinCoat.style.display = 'block';
+    } else {
+      skinCoat.style.display = 'none';
+    }
+  }
+
+  if (skinGlasses) {
+    if (completedTasks >= 5) {
+      skinGlasses.style.display = 'block';
+    } else {
+      skinGlasses.style.display = 'none';
+    }
+  }
+}
+
+function onMascotClick() {
+  playChime('click');
+  say('idle');
+  const box = document.querySelector('.ghatot-box');
+  box.classList.remove('animate-bounce');
+  void box.offsetWidth; 
+  box.classList.add('animate-bounce');
+  setTimeout(() => {
+    box.classList.remove('animate-bounce');
+  }, 1000);
+}
+
+/* ================= STREAMING_CHUNK: Custom support dialogue arrays... */
+/* ================= DIALOGUES ================= */
+const LINES = {
+  greeting: [
+    "Chalo, let's crush some NEET syllabus today!",
+    "SOO HAPPIEE TO MEET YOU!! Don't leave me for Instagram okay?",
+    "Watching you study everyday, I already feel you are a doctor!",
+    "I flattened a forest once. You can flatten this syllabus.",
+    "Sunflowers turn to face the light. Turn to face your books!"
+  ],
+  pomoStart: [
+    "Focus mode: elephant-level. Let's go!",
+    "No distractions. Just you, me, and NCERT.",
+    "Trunk down, head in the books. Starting now!"
+  ],
+  pomoDone: [
+    "Session done! Even I'm impressed.",
+    "That's one more brick in your rank wall.",
+    "Break time — go stretch that trunk of yours.",
+    "Boom! Focus session complete. Proud of you."
+  ],
+  breakStart: [
+    "Rest those neurons. Back in a bit!",
+    "Hydrate, stretch, maybe do an elephant dance.",
+    "Short break. Don't wander off to Instagram, okay?"
+  ],
+  swStop: [
+    "Logged! That time is officially in the books.",
+    "Nice grind. Your future self says thanks.",
+    "Every minute counts. Well played."
+  ],
+  taskDone: [
+    "Task crushed! One less thing on your plate.",
+    "Look at you, getting things done!",
+    "Checkmark energy. I love it."
+  ],
+  testLogged: [
+    "Test logged! Numbers don't lie, and neither do you.",
+    "Data point added. Let's see that trend line grow.",
+    "Just a test!! Onto the next one no matter the result!"
+  ],
+  streakUp: [
+    "Streak alive! The sunflower field is blooming.",
+    "You showed up again. That's the whole game.",
+    "Consistency beats intensity. Keep it going!"
+  ],
+  idle: [
+    "You like my company? I am taking that for a YES!!",
+    "You look so good studying!",
+    "Did you know? Studying physics helps curing hairfall!!"
+  ]
+};
+
+function say(category){
+  const arr = LINES[category] || LINES.idle;
+  const line = arr[Math.floor(Math.random()*arr.length)];
+  document.getElementById('ghatotLine').textContent = line;
+}
+
+/* ================= STREAMING_CHUNK: Handling navigation clicks and drawers... */
+/* ================= NAVIGATION & DRAWER ================= */
+const sidebar = document.getElementById('sidebarNav');
+const backdrop = document.getElementById('sidebarBackdrop');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+function toggleMobileSidebar() {
+  sidebar.classList.toggle('mobile-open');
+  if (sidebar.classList.contains('mobile-open')) {
+    backdrop.classList.remove('hidden');
+    backdrop.classList.add('block');
+  } else {
+    backdrop.classList.add('hidden');
+    backdrop.classList.remove('block');
+  }
+}
+
+mobileMenuBtn.addEventListener('click', toggleMobileSidebar);
+backdrop.addEventListener('click', toggleMobileSidebar);
+
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    playChime('click');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    
+    // Auto-close sidebar on mobile after selecting a view
+    if (window.innerWidth <= 820) {
+      toggleMobileSidebar();
+    }
+
+    if(btn.dataset.view==='dashboard') renderDashboard();
+    if(btn.dataset.view==='tests') renderTests();
+    if(btn.dataset.view==='streaks') renderStreaksView();
+    if(btn.dataset.view==='planner') renderPlanner();
+  });
+});
+
+function changeTheme(themeCls) {
+  document.body.className = '';
+  document.body.classList.add(themeCls);
+}
+
+/* ================= ONBOARDING SYSTEM (Fixed to appear correctly) ================= */
+function checkOnboarding() {
+  const onboardModal = document.getElementById('onboardingModal');
+  if (!state.userName || state.userName.trim() === '') {
+    onboardModal.classList.add('active');
+    playChime('success');
+  } else {
+    onboardModal.classList.remove('active');
+    init();
+  }
+}
+
+function saveOnboarding() {
+  const nameInput = document.getElementById('onboardName').value.trim();
+  if (!nameInput) {
+    showCustomAlert("Wait!", "Please enter your name so Ghatotkash knows what to call you!");
+    return;
+  }
+  const selectedTheme = document.getElementById('onboardTheme').value;
+  
+  state.userName = nameInput;
+  state.theme = selectedTheme;
+  saveState();
+  
+  document.getElementById('onboardingModal').classList.remove('active');
+  playChime('success');
+  
+  init();
+  showToast(`Welcome, Future Doctor ${nameInput}!`);
+}
+
+/* ================= STREAMING_CHUNK: Managing daily study streaks and logs... */
+/* ================= GREETINGS ================= */
+function renderGreeting(){
+  const h = new Date().getHours();
+  let g = 'Good evening';
+  if(h<12) g='Good morning';
+  else if(h<17) g='Good afternoon';
+  
+  const name = state.userName || 'Future Doctor';
+  document.getElementById('greetHeading').textContent = `${g}, ${name}!`;
+  document.getElementById('greetDate').textContent = new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  say('greeting');
+}
+
+/* ================= STREAK LOGICS (Robust & Dynamic) ================= */
+// Streamlines active list processing dynamically based on daily target thresholds to guarantee self-correction.
+function recalculateDynamicStreaks() {
+  const targetMinutesThreshold = (state.settings.streakTargetHours || 2.0) * 60;
+  
+  // Group all logged sessions by their dates
+  const dailyMins = {};
+  state.sessions.forEach(s => {
+    if (s.dateISO) {
+      dailyMins[s.dateISO] = (dailyMins[s.dateISO] || 0) + s.minutes;
+    }
+  });
+
+  // Filter out dates that meet or exceed the target minutes
+  const activeDates = Object.keys(dailyMins).filter(date => dailyMins[date] >= targetMinutesThreshold);
+  activeDates.sort(); // Chronological order
+
+  state.streak.activeDates = activeDates;
+
+  if (activeDates.length === 0) {
+    state.streak.current = 0;
+    state.streak.best = 0;
+    state.streak.lastActiveDate = null;
+    return;
+  }
+
+  // Calculate Best Streak
+  let bestStreak = 0;
+  let tempStreak = 0;
+  let prevDateObj = null;
+
+  activeDates.forEach((iso, idx) => {
+    const currentObj = parseLocalDate(iso);
+    if (idx === 0) {
+      tempStreak = 1;
+    } else {
+      const diffTime = Math.abs(currentObj - prevDateObj);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      if (diffDays === 1) {
+        tempStreak++;
+      } else if (diffDays > 1) {
+        if (tempStreak > bestStreak) bestStreak = tempStreak;
+        tempStreak = 1;
+      }
+    }
+    prevDateObj = currentObj;
+  });
+  if (tempStreak > bestStreak) bestStreak = tempStreak;
+  state.streak.best = bestStreak;
+
+  // Calculate Current Streak
+  const todayISOStr = todayISO();
+  const yesterdayISOStr = dateMinusDays(todayISOStr, 1);
+
+  let currentStreak = 0;
+  if (activeDates.includes(todayISOStr)) {
+    // Current streak is active today, count backwards
+    let checkDate = todayISOStr;
+    while (activeDates.includes(checkDate)) {
+      currentStreak++;
+      checkDate = dateMinusDays(checkDate, 1);
+    }
+    state.streak.lastActiveDate = todayISOStr;
+  } else if (activeDates.includes(yesterdayISOStr)) {
+    // Streak was active yesterday, count backwards
+    let checkDate = yesterdayISOStr;
+    while (activeDates.includes(checkDate)) {
+      currentStreak++;
+      checkDate = dateMinusDays(checkDate, 1);
+    }
+    state.streak.lastActiveDate = yesterdayISOStr;
+  } else {
+    // Streak broken
+    currentStreak = 0;
+    state.streak.lastActiveDate = activeDates[activeDates.length - 1];
+  }
+
+  state.streak.current = currentStreak;
+}
+
+function registerActivity(dateISO){
+  recalculateDynamicStreaks();
+  // If today is active and wasn't before, play a nice alert chime
+  if (state.streak.activeDates.includes(dateISO)) {
+    say('streakUp');
+    playChime('success');
+  }
+  saveState();
+}
+
+function currentStreakDisplay(){
+  recalculateDynamicStreaks();
+  return state.streak.current;
+}
+
+/* ================= STREAMING_CHUNK: Subject picking widgets... */
+/* ================= SUBJECT SELECTORS ================= */
+function buildSubjectPicker(containerId, onSelect, defaultId){
+  const box = document.getElementById(containerId);
+  box.innerHTML='';
+  let selected = defaultId || SUBJECTS[0].id;
+  SUBJECTS.forEach(s=>{
+    const b = document.createElement('button');
+    b.textContent = s.name;
+    if(s.id===selected) b.classList.add('sel');
+    b.addEventListener('click',()=>{
+      playChime('click');
+      box.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      selected = s.id;
+      onSelect(selected);
+    });
+    box.appendChild(b);
+  });
+  return ()=>selected;
+}
+
+function fillSubjectSelect(sel){
+  sel.innerHTML='';
+  SUBJECTS.forEach(s=>{
+    const o = document.createElement('option');
+    o.value=s.id; o.textContent=s.name;
+    sel.appendChild(o);
+  });
+}
+
+/* ================= POMODORO TIMER (Background Accurate) ================= */
+let pomoSelected = 'physics';
+const getPomoSubject = buildSubjectPicker('pomoSubjects', v=>pomoSelected=v, 'physics');
+let pomoTimer = null;
+let pomoState = { mode:'focus', remaining: state.settings.focus*60, running:false, roundsDone:0 };
+const RING_CIRC = 2 * Math.PI * 114;
+
+// Precise relative tracking anchors (Prevents browser background tab throttling)
+let pomoTargetTime = null;
+let pomoPausedRemaining = null;
+
+function fmtTime(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return m+':'+s;
+}
+
+function updatePomoDisplay(){
+  document.getElementById('pomoTime').textContent = fmtTime(pomoState.remaining);
+  const modeLabel = pomoState.mode==='focus' ? 'Focus' : (pomoState.mode==='long' ? 'Long Break' : 'Short Break');
+  document.getElementById('pomoMode').textContent = modeLabel;
+  const total = pomoState.mode==='focus' ? state.settings.focus*60 : (pomoState.mode==='long'? state.settings.long*60 : state.settings.short*60);
+  const ring = document.getElementById('pomoRing');
+  ring.setAttribute('stroke-dasharray', RING_CIRC);
+  const offset = RING_CIRC * (1 - pomoState.remaining/total);
+  ring.setAttribute('stroke-dashoffset', offset);
+}
+
+function pomoTick() {
+  if (!pomoState.running) return;
+  const now = Date.now();
+  const rem = Math.max(0, Math.round((pomoTargetTime - now) / 1000));
+  pomoState.remaining = rem;
+  
+  if (pomoState.remaining <= 0) {
+    playChime('success');
+    pomoPausedRemaining = null;
+    
+    if (pomoState.mode === 'focus') {
+      logSession(getPomoSubject(), state.settings.focus, 'pomodoro');
+      pomoState.roundsDone++;
+      document.getElementById('pomoCount').textContent = pomoState.roundsDone;
+      say('pomoDone');
+      
+      const nextIsLong = pomoState.roundsDone % state.settings.rounds === 0;
+      pomoState.mode = nextIsLong ? 'long' : 'short';
+      const mins = nextIsLong ? state.settings.long : state.settings.short;
+      pomoState.remaining = mins * 60;
+      pomoTargetTime = Date.now() + pomoState.remaining * 1000;
+      showToast("Focus session complete! Time to stretch.");
+    } else {
+      pomoState.mode = 'focus';
+      pomoState.remaining = state.settings.focus * 60;
+      pomoTargetTime = Date.now() + pomoState.remaining * 1000;
+      say('pomoStart');
+      showToast("Break over, let's start studying!");
+    }
+  }
+  updatePomoDisplay();
+}
+
+document.getElementById('pomoStartBtn').addEventListener('click', ()=>{
+  playChime('click');
+  if (pomoState.running) {
+    // PAUSE
+    clearInterval(pomoTimer); 
+    pomoState.running = false;
+    pomoPausedRemaining = Math.max(0, Math.round((pomoTargetTime - Date.now()) / 1000));
+    pomoState.remaining = pomoPausedRemaining;
+    document.getElementById('pomoStartBtn').textContent = 'Resume';
+  } else {
+    // START / RESUME
+    if (pomoPausedRemaining === null) {
+      pomoPausedRemaining = pomoState.remaining;
+    }
+    pomoTargetTime = Date.now() + pomoPausedRemaining * 1000;
+    if (pomoState.mode === 'focus') say('pomoStart');
+    pomoState.running = true;
+    pomoTimer = setInterval(pomoTick, 250); // Fast interval to keep tracking crisp
+    document.getElementById('pomoStartBtn').textContent = 'Pause';
+  }
+});
+
+document.getElementById('pomoResetBtn').addEventListener('click', ()=>{
+  playChime('click');
+  clearInterval(pomoTimer); 
+  pomoState.running = false;
+  pomoPausedRemaining = null;
+  pomoState.mode = 'focus'; 
+  pomoState.remaining = state.settings.focus * 60;
+  document.getElementById('pomoStartBtn').textContent = 'Start';
+  updatePomoDisplay();
+});
+
+document.getElementById('pomoSkipBtn').addEventListener('click', ()=>{
+  playChime('click');
+  pomoState.remaining = 1;
+  pomoTargetTime = Date.now() + 1000;
+  pomoTick();
+});
+
+/* ================= STREAMING_CHUNK: Stopwatch controller logic (Background Accurate) ================= */
+/* ================= STUDY TIMER (STOPWATCH) ================= */
+let swSelected='physics';
+const getSwSubject = buildSubjectPicker('swSubjects', v=>swSelected=v, 'physics');
+let swInterval = null;
+let swRunning = false;
+
+// Time offsets calculated with system clock anchors
+let swStartTimestamp = null;
+let swBaseElapsed = 0; 
+
+function fmtHMS(sec){
+  const h = Math.floor(sec/3600).toString().padStart(2,'0');
+  const m = Math.floor((sec%3600)/60).toString().padStart(2,'0');
+  const s = Math.floor(sec%60).toString().padStart(2,'0');
+  return h+':'+m+':'+s;
+}
+
+function swTick() {
+  if (!swRunning) return;
+  const totalSecs = swBaseElapsed + Math.floor((Date.now() - swStartTimestamp) / 1000);
+  document.getElementById('swTime').textContent = fmtHMS(totalSecs);
+}
+
+document.getElementById('swStartBtn').addEventListener('click', ()=>{
+  playChime('click');
+  if (swRunning) return;
+  swRunning = true;
+  swStartTimestamp = Date.now();
+  swInterval = setInterval(swTick, 250);
+});
+
+document.getElementById('swPauseBtn').addEventListener('click', ()=>{
+  playChime('click');
+  if (!swRunning) return;
+  swRunning = false; 
+  clearInterval(swInterval);
+  swBaseElapsed += Math.floor((Date.now() - swStartTimestamp) / 1000);
+  swStartTimestamp = null;
+});
+
+document.getElementById('swStopBtn').addEventListener('click', ()=>{
+  playChime('click');
+  swRunning = false; 
+  clearInterval(swInterval);
+  
+  let currentSessionSeconds = swBaseElapsed;
+  if (swStartTimestamp) {
+    currentSessionSeconds += Math.floor((Date.now() - swStartTimestamp) / 1000);
+  }
+  
+  const minutes = Math.round(currentSessionSeconds / 60);
+  if (minutes > 0) {
+    logSession(getSwSubject(), minutes, 'stopwatch');
+    say('swStop');
+    showToast(`Logged study session: ${minutes} minutes!`);
+  } else {
+    showCustomAlert("Session too short", "Study session must be at least 30 seconds long to register.");
+  }
+  
+  // Clear precise stopwatch states
+  swBaseElapsed = 0;
+  swStartTimestamp = null;
+  document.getElementById('swTime').textContent = '00:00:00';
+  renderSwLog();
+});
+
+function renderSwLog(){
+  const today = todayISO();
+  const todays = state.sessions.filter(s=>s.dateISO===today).sort((a,b)=>b.id.localeCompare(a.id));
+  const box = document.getElementById('swLogBox');
+  if(todays.length===0){
+    box.innerHTML = emptyState('No sessions logged yet today.');
+    return;
+  }
+  box.innerHTML = todays.map(s=>{
+    const m = subjectMeta(s.subject);
+    return `<div class="todo-item"><span class="subject-tag ${m.cls}">${m.name}</span><span class="todo-text">${s.minutes} min · ${s.type==='pomodoro'?'Pomodoro':'Timer'}</span></div>`;
+  }).join('');
+}
+
+/* ================= SESSION CODES ================= */
+function logSession(subject, minutes, type){
+  const iso = todayISO();
+  state.sessions.push({id:uid(), dateISO:iso, subject, minutes, type});
+  registerActivity(iso);
+  saveState();
+  renderDashboard();
+  renderSwLog();
+}
+
+/* ================= TO-DO LISTS ================= */
+document.getElementById('todoAddBtn').addEventListener('click', ()=>{
+  playChime('click');
+  const text = document.getElementById('todoText').value.trim();
+  if(!text) return;
+  const subject = document.getElementById('todoSubject').value;
+  const priority = document.getElementById('todoPriority').value;
+  const due = document.getElementById('todoDue').value || null;
+  state.tasks.push({id:uid(), text, subject, priority, done:false, due});
+  document.getElementById('todoText').value='';
+  saveState();
+  renderTodo();
+  renderDashboard();
+  showToast("Task added to your list!");
+});
+
+function emptyState(msg){
+  return `<div class="empty-state"><svg><use href="#empty-icon"/></svg><p>${msg}</p></div>`;
+}
+
+function renderTodo(){
+  const list = document.getElementById('todoList');
+  if(state.tasks.length===0){ list.innerHTML = emptyState('No tasks yet — add your first one above!'); return; }
+  const order = {high:0, med:1, low:2};
+  const sorted = [...state.tasks].sort((a,b)=> (a.done-b.done) || (order[a.priority]-order[b.priority]));
+  list.innerHTML = sorted.map(t=>{
+    const m = subjectMeta(t.subject);
+    const prioCls = t.priority==='high'?'prio-high':(t.priority==='med'?'prio-med':'prio-low');
+    return `<div class="todo-item ${t.done?'done':''}">
+      <div class="checkbox ${t.done?'checked':''}" data-id="${t.id}" data-action="toggle"></div>
+      <span class="todo-text">${t.text}</span>
+      <span class="subject-tag ${m.cls}">${m.name}</span>
+      <span class="pill ${prioCls}">${t.priority}</span>
+      ${t.due? `<span class="pill">${t.due}</span>`:''}
+      <button class="icon-btn" data-id="${t.id}" data-action="delete">✕</button>
+    </div>`;
+  }).join('');
+  
+  list.querySelectorAll('[data-action=toggle]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      playChime('click');
+      const t = state.tasks.find(x=>x.id===el.dataset.id);
+      t.done = !t.done;
+      if(t.done) {
+        say('taskDone');
+        playChime('success');
+      }
+      saveState(); renderTodo(); renderDashboard();
+    });
+  });
+  list.querySelectorAll('[data-action=delete]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      playChime('click');
+      state.tasks = state.tasks.filter(x=>x.id!==el.dataset.id);
+      saveState(); renderTodo(); renderDashboard();
+    });
+  });
+}
+
+/* ================= STREAMING_CHUNK: Setup weekly planner widgets... */
+/* ================= PLANNER (Timezone Bugs Fixed) ================= */
+let planWeekOffset = 0;
+
+function startOfWeek(offset){
+  const d = new Date();
+  const day = d.getDay(); 
+  const diff = (day===0? -6 : 1) - day; 
+  d.setDate(d.getDate() + diff + offset*7);
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+document.getElementById('planAddBtn').addEventListener('click', ()=>{
+  playChime('click');
+  const dateISO = document.getElementById('planDate').value; 
+  const start = document.getElementById('planStart').value;
+  const end = document.getElementById('planEnd').value;
+  const subject = document.getElementById('planSubject').value;
+  const note = document.getElementById('planNote').value.trim();
+  
+  if(!dateISO || !start){ 
+    showCustomAlert("Incomplete Block", "Please choose a valid date and a start time."); 
+    return; 
+  }
+  
+  state.planBlocks.push({id:uid(), dateISO, start, end, subject, note});
+  document.getElementById('planNote').value='';
+  saveState();
+  renderPlanner();
+  showToast("Timeblock added directly to your study plan!");
+});
+
+document.getElementById('planPrevWeek').addEventListener('click', ()=>{ playChime('click'); planWeekOffset--; renderPlanner(); });
+document.getElementById('planNextWeek').addEventListener('click', ()=>{ playChime('click'); planWeekOffset++; renderPlanner(); });
+
+function renderPlanner(){
+  const monday = startOfWeek(planWeekOffset);
+  const days = [];
+  for(let i=0; i<7; i++){
+    const d = new Date(monday); 
+    d.setDate(monday.getDate() + i);
+    days.push(d);
+  }
+  
+  document.getElementById('planWeekLabel').textContent =
+    days[0].toLocaleDateString('en-IN',{day:'numeric',month:'short'}) + ' – ' + days[6].toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  
+  const cal = document.getElementById('planCalendar');
+  cal.innerHTML = days.map(d=>{
+    const iso = formatLocalDate(d); 
+    const blocks = state.planBlocks.filter(b=>b.dateISO===iso).sort((a,b)=>a.start.localeCompare(b.start));
+    
+    const blockHtml = blocks.map(b=>{
+      const m = subjectMeta(b.subject);
+      return `<div class="cal-block" data-id="${b.id}">
+        <div class="delete-block" onclick="deletePlanBlock('${b.id}')">×</div>
+        <span class="subject-tag ${m.cls}" style="font-size:0.58rem; padding:2px 6px;">${m.name}</span><br>
+        <strong>${b.start}${b.end? '–'+b.end:''}</strong>${b.note? '<br><span class="text-[10px] text-gray-600 dark:text-gray-300">'+b.note+'</span>':''}
+      </div>`;
+    }).join('');
+    
+    return `<div class="cal-cell">
+      <div class="cal-date">${d.toLocaleDateString('en-IN',{weekday:'short'})} ${d.getDate()}</div>
+      <div class="cal-block-list">${blockHtml || '<div class="opacity-25 text-[10px] text-center my-auto">—</div>'}</div>
+    </div>`;
+  }).join('');
+}
+
+function deletePlanBlock(blockId) {
+  playChime('click');
+  state.planBlocks = state.planBlocks.filter(b => b.id !== blockId);
+  saveState();
+  renderPlanner();
+  showToast("Planner block removed.");
+}
+
+/* ================= STREAMING_CHUNK: Mock tests evaluation systems... */
+/* ================= TESTS ================= */
+document.getElementById('testAddBtn').addEventListener('click', ()=>{
+  playChime('click');
+  const name = document.getElementById('testName').value.trim() || 'Untitled Test';
+  const dateISO = document.getElementById('testDate').value || todayISO();
+  const full = parseFloat(document.getElementById('testFull').value);
+  const physics = parseFloat(document.getElementById('testPhysics').value)||0;
+  const chemistry = parseFloat(document.getElementById('testChemistry').value)||0;
+  const botany = parseFloat(document.getElementById('testBotany').value)||0;
+  const zoology = parseFloat(document.getElementById('testZoology').value)||0;
+  const total = physics+chemistry+botany+zoology;
+  
+  if(!full || full<=0){ 
+    showCustomAlert('Missing values', 'Please enter the full marks for this mock test.'); 
+    return; 
+  }
+  
+  state.tests.push({id:uid(), name, dateISO, full, physics, chemistry, botany, zoology, total});
+  ['testName','testDate','testFull','testPhysics','testChemistry','testBotany','testZoology'].forEach(id=>document.getElementById(id).value='');
+  saveState();
+  say('testLogged');
+  playChime('success');
+  renderTests();
+  renderDashboard();
+  showToast("Mock test logged successfully!");
+});
+
+function renderTests(){
+  const box = document.getElementById('testHistoryBox');
+  const sorted = [...state.tests].sort((a,b)=>b.dateISO.localeCompare(a.dateISO));
+  if(sorted.length===0){
+    box.innerHTML = emptyState('No tests logged yet. Add your first mock above!');
+  } else {
+    box.innerHTML = `<table class="min-w-full"><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>%</th><th>Action</th></tr></thead><tbody>` +
+      sorted.map(t=>{
+        const pct = ((t.total/t.full)*100).toFixed(1);
+        return `<tr>
+          <td><strong>${t.name}</strong></td>
+          <td>${t.dateISO}</td>
+          <td class="mono font-bold">${t.total}/${t.full}</td>
+          <td class="mono">${pct}%</td>
+          <td><button class="text-red-500 hover:underline text-xs font-bold" onclick="deleteTest('${t.id}')">Delete</button></td>
+        </tr>`;
+      }).join('') + `</tbody></table>`;
+  }
+  renderTrendChart();
+  renderSubjAvgChart();
+}
+
+function deleteTest(testId) {
+  playChime('click');
+  showCustomConfirm("Delete Test Result", "Are you sure you want to permanently delete this logged test result?", () => {
+    state.tests = state.tests.filter(t => t.id !== testId);
+    saveState();
+    renderTests();
+    renderDashboard();
+    showToast("Test result deleted.");
+  });
+}
+
+let trendChart=null, subjAvgChart=null, subjectsChart=null;
+
+function renderTrendChart(){
+  const ctx = document.getElementById('chartTrend');
+  const sorted = [...state.tests].sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
+  const labels = sorted.map(t=>t.dateISO.slice(5));
+  const data = sorted.map(t=>+((t.total/t.full)*100).toFixed(1));
+  if(trendChart) trendChart.destroy();
+  trendChart = new Chart(ctx, {
+    type:'line',
+    data:{ labels, datasets:[{ label:'Score %', data, borderColor:'#D9970F', backgroundColor:'rgba(243,185,43,0.15)', fill:true, tension:0.35, pointBackgroundColor:'#5C7A55' }]},
+    options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:0, max:100, ticks:{callback:v=>v+'%'} } }, plugins:{legend:{display:false}} }
+  });
+}
+
+function renderSubjAvgChart(){
+  const ctx = document.getElementById('chartSubjAvg');
+  const avgs = SUBJECTS.map(s=>{
+    const relevant = state.tests.filter(t=>t.full>0);
+    if(relevant.length===0) return 0;
+    const vals = relevant.map(t=> t[s.id] );
+    const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+    return +avg.toFixed(1);
+  });
+  if(subjAvgChart) subjAvgChart.destroy();
+  subjAvgChart = new Chart(ctx, {
+    type:'bar',
+    data:{ labels: SUBJECTS.map(s=>s.name), datasets:[{ data:avgs, backgroundColor:['#85BFBC','#F3B92B','#5C7A55','#C97B57'] }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+}
+
+/* ================= STREAMING_CHUNK: Updating dashboard status levels... */
+/* ================= DASHBOARD RENDERERS ================= */
+function minutesToHM(mins){
+  const h = Math.floor(mins/60), m = mins%60;
+  return `${h}h ${m}m`;
+}
+
+// Compute daily level based on current studied minutes
+function getDiagnosticLevelInfo(mins) {
+  const levels = [
+    { min: 0, max: 29, label: "Dreaming 💤", desc: "Ghatotkash is waiting with a warm cup of tea! Let's log some minutes.", pct: 15 },
+    { min: 30, max: 59, label: "Sprouting / Nice Start 🌱", desc: "Ghatotkash is cheered up! A beautiful seedling begins.", pct: 35 },
+    { min: 60, max: 119, label: "Bloom / Good Work 🌿", desc: "Doing great! Ghatotkash is packing your medical bag.", pct: 55 },
+    { min: 120, max: 239, label: "Strong Trunk / Great Effort 🐘", desc: "Stellar! Ghatotkash is trumpet-cheering for you!", pct: 70 },
+    { min: 240, max: 359, label: "Stethoscope Ready / Awesome Grind 🩺", desc: "Incredible focus! You are flowing like a true healer.", pct: 85 },
+    { min: 360, max: 479, label: "Outstanding Scholar 🏆", desc: "Phenomenal! Ghatotkash is standing in awe of your dedication!", pct: 95 },
+    { min: 480, max: Infinity, label: "Legendary Doctor Status 🌟", desc: "Unstoppable! Ghatotkash is busy preparing your clinic keys!", pct: 100 }
+  ];
+  return levels.find(l => mins >= l.min && mins <= l.max) || levels[0];
+}
+
+function renderDashboard(){
+  const today = todayISO();
+  const todaySessions = state.sessions.filter(s=>s.dateISO===today);
+  const todayMinutes = todaySessions.reduce((a,s)=>a+s.minutes,0);
+  document.getElementById('statToday').textContent = minutesToHM(todayMinutes);
+
+  // Apply Diagnostic Progression Meter
+  const diagInfo = getDiagnosticLevelInfo(todayMinutes);
+  document.getElementById('diagnosticLevel').textContent = diagInfo.label;
+  document.getElementById('diagnosticText').textContent = diagInfo.desc;
+  document.getElementById('diagnosticBar').style.width = diagInfo.pct + "%";
+
+  const weekAgo = dateMinusDays(today,6);
+  const weekSessions = state.sessions.filter(s=>s.dateISO>=weekAgo && s.dateISO<=today);
+  const weekMinutes = weekSessions.reduce((a,s)=>a+s.minutes,0);
+  document.getElementById('statWeek').textContent = minutesToHM(weekMinutes);
+
+  const doneToday = state.tasks.filter(t=>t.done).length;
+  document.getElementById('statTasks').textContent = `${doneToday}/${state.tasks.length}`;
+
+  const streakNow = currentStreakDisplay();
+  document.getElementById('statStreak').textContent = streakNow;
+  document.getElementById('sidebarStreak').textContent = streakNow;
+
+  const bySubj = SUBJECTS.map(s=> weekSessions.filter(x=>x.subject===s.id).reduce((a,x)=>a+x.minutes,0));
+  const ctx = document.getElementById('chartSubjects');
+  if(subjectsChart) subjectsChart.destroy();
+  subjectsChart = new Chart(ctx, {
+    type:'doughnut',
+    data:{ labels: SUBJECTS.map(s=>s.name), datasets:[{ data:bySubj, backgroundColor:['#85BFBC','#F3B92B','#5C7A55','#C97B57'], borderColor:document.body.classList.contains('theme-midnight') ? '#1f1a2e' : '#FFFDF6', borderWidth:3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{boxWidth:12, font:{family:'Nunito', weight:'700'}, color: document.body.classList.contains('theme-midnight') ? '#ffffff' : '#2E3B29'}}} }
+  });
+
+  renderBloomRow('bloomRow7', 7);
+  document.getElementById('bestStreakMini').textContent = state.streak.best;
+
+  const sortedTests = [...state.tests].sort((a,b)=>b.dateISO.localeCompare(a.dateISO));
+  const testBox = document.getElementById('latestTestBox');
+  if(sortedTests.length===0){
+    testBox.innerHTML = emptyState('No tests yet. Log one in Test Tracker!');
+  } else {
+    const t = sortedTests[0];
+    const pct = ((t.total/t.full)*100).toFixed(1);
+    testBox.innerHTML = `<div style="font-family:'Fredoka'; font-size:1.6rem; font-weight:700;">${t.total}<span style="font-size:0.9rem; color:var(--text-secondary);">/${t.full}</span></div>
+    <p style="font-weight:800; color:var(--text-secondary); margin:2px 0 10px;">${t.name} · ${pct}%</p>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span class="subject-tag subj-physics">Phy ${t.physics}</span>
+      <span class="subject-tag subj-chemistry">Chem ${t.chemistry}</span>
+      <span class="subject-tag subj-botany">Bot ${t.botany}</span>
+      <span class="subject-tag subj-zoology">Zoo ${t.zoology}</span>
+    </div>`;
+  }
+
+  const tdBox = document.getElementById('todayTodoBox');
+  const openTasks = state.tasks.filter(t=>!t.done).slice(0,5);
+  if(openTasks.length===0){
+    tdBox.innerHTML = emptyState('All caught up! Add more tasks anytime.');
+  } else {
+    tdBox.innerHTML = openTasks.map(t=>{
+      const m = subjectMeta(t.subject);
+      return `<div class="todo-item" style="padding: 10px 12px; margin-bottom: 6px;"><span class="todo-text" style="font-size:0.85rem">${t.text}</span><span class="subject-tag ${m.cls}" style="font-size:0.65rem; padding:2px 8px;">${m.name}</span></div>`;
+    }).join('');
+  }
+}
+
+function renderBloomRow(elId, days){
+  const el = document.getElementById(elId);
+  const today = todayISO();
+  let html='';
+  for(let i=days-1; i>=0; i--){
+    const iso = dateMinusDays(today, i);
+    const active = state.streak.activeDates.includes(iso);
+    const symbol = active ? 'sunflower-full' : (iso===today ? 'sunflower-bud' : 'sunflower-wilt');
+    const d = parseLocalDate(iso);
+    html += `<div class="bloom"><svg><use href="#${symbol}"/></svg><div class="d">${d.getDate()}</div></div>`;
+  }
+  el.innerHTML = html;
+}
+
+/* ================= STREAMING_CHUNK: Badges and achievement milestone configurations... */
+/* ================= STREAKS VIEW ================= */
+function renderStreaksView(){
+  document.getElementById('streakCurrentBig').textContent = currentStreakDisplay() + ' days';
+  document.getElementById('streakBestBig').textContent = state.streak.best;
+  document.getElementById('streakSettingBanner').textContent = `Goal: Log at least ${state.settings.streakTargetHours || 2.0} hours studied daily to keep this streak alive.`;
+  renderBloomRow('bloomRow30', 30);
+
+  const totalMinutes = state.sessions.reduce((a,s)=>a+s.minutes,0);
+  const totalTests = state.tests.length;
+  const doneTasks = state.tasks.filter(t=>t.done).length;
+  const best = state.streak.best;
+
+  const badges = [
+    {id:'flame3', icon:'badge-flame', name:'3-Day Spark', req:'3-day streak (Crown Unlocked)', unlocked: best>=3},
+    {id:'flame7', icon:'badge-flame', name:'7-Day Warrior', req:'7-day streak', unlocked: best>=7},
+    {id:'flame30', icon:'badge-flame', name:'30-Day Legend', req:'30-day streak', unlocked: best>=30},
+    {id:'book10', icon:'badge-book', name:'10hr Scholar', req:'10 hrs studied (White Coat Unlocked)', unlocked: totalMinutes>=600},
+    {id:'book50', icon:'badge-book', name:'50hr Sage', req:'50 hrs studied', unlocked: totalMinutes>=3000},
+    {id:'target5', icon:'badge-target', name:'Test Titan', req:'5 tests logged', unlocked: totalTests>=5},
+    {id:'target1', icon:'badge-target', name:'First Mock', req:'1 test logged', unlocked: totalTests>=1},
+    {id:'sun5', icon:'badge-sun', name:'Smart Glasses', req:'5 tasks done (Glasses Unlocked)', unlocked: doneTasks>=5},
+  ];
+  
+  document.getElementById('badgeGrid').innerHTML = badges.map(b=>`
+    <div class="badge ${b.unlocked?'':'locked'}">
+      <svg><use href="#${b.icon}"/></svg>
+      <div class="name">${b.name}</div>
+      <div class="req">${b.req}</div>
+    </div>`).join('');
+}
+
+/* ================= SETTINGS MANAGER ================= */
+function initSettingsUI() {
+  document.getElementById('setUserName').value = state.userName || 'Future Doctor';
+  document.getElementById('setTheme').value = state.theme || 'theme-sunflower-sage';
+  document.getElementById('setStreakTargetHours').value = state.settings.streakTargetHours || 2.0;
+  document.getElementById('genSetFocus').value = state.settings.focus;
+  document.getElementById('genSetShort').value = state.settings.short;
+  document.getElementById('genSetLong').value = state.settings.long;
+  document.getElementById('genSetRounds').value = state.settings.rounds;
+  document.getElementById('setSoundsEnabled').checked = state.settings.soundsEnabled;
+
+  changeTheme(state.theme);
+}
+
+function saveGeneralSettings() {
+  playChime('click');
+  const name = document.getElementById('setUserName').value.trim() || 'Future Doctor';
+  const theme = document.getElementById('setTheme').value;
+  
+  state.userName = name;
+  state.theme = theme;
+  state.settings.streakTargetHours = parseFloat(document.getElementById('setStreakTargetHours').value) || 2.0;
+  state.settings.focus = parseInt(document.getElementById('genSetFocus').value) || 25;
+  state.settings.short = parseInt(document.getElementById('genSetShort').value) || 5;
+  state.settings.long = parseInt(document.getElementById('genSetLong').value) || 15;
+  state.settings.rounds = parseInt(document.getElementById('genSetRounds').value) || 4;
+  state.settings.soundsEnabled = document.getElementById('setSoundsEnabled').checked;
+
+  // Instantly re-evaluates and repairs streaks based on the modified goal threshold.
+  recalculateDynamicStreaks();
+  saveState();
+  
+  document.getElementById('sidebarTitle').textContent = `${name}'s Study Den`;
+  document.getElementById('lblFocus').textContent = state.settings.focus;
+  document.getElementById('lblShort').textContent = state.settings.short;
+  document.getElementById('lblLong').textContent = state.settings.long;
+  document.getElementById('lblRounds').textContent = state.settings.rounds;
+  
+  pomoState.remaining = state.settings.focus * 60;
+  updatePomoDisplay();
+  
+  renderGreeting();
+  changeTheme(theme);
+  
+  showToast("Configurations saved successfully!");
+}
+
+/* ================= STREAMING_CHUNK: Creating JSON data portability modules... */
+/* ================= DATA IMPORT & EXPORT ================= */
+function exportData() {
+  playChime('click');
+  try {
+    const rawData = JSON.stringify(state, null, 2);
+    const dummy = document.createElement("textarea");
+    document.body.appendChild(dummy);
+    dummy.value = rawData;
+    dummy.select();
+    document.execCommand("copy");
+    document.body.removeChild(dummy);
+    showToast("Application State copied to clipboard successfully!");
+  } catch (err) {
+    showCustomAlert("Export failed", "We could not generate the backup string correctly.");
+  }
+}
+
+function importData() {
+  playChime('click');
+  const txt = document.getElementById('importArea').value.trim();
+  if(!txt) {
+    showCustomAlert("Input Empty", "Please paste your exported JSON data state in the text box.");
+    return;
+  }
+  
+  try {
+    const parsed = JSON.parse(txt);
+    if(parsed && (parsed.sessions || parsed.tasks || parsed.tests)) {
+      state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+      recalculateDynamicStreaks();
+      saveState();
+      
+      init();
+      showToast("Data imported successfully!");
+      document.getElementById('importArea').value = '';
+    } else {
+      showCustomAlert("Malformed Data", "The JSON provided doesn't look like valid Ghatotkash Study Den state data.");
+    }
+  } catch (err) {
+    showCustomAlert("Parse Error", "We could not read this JSON correctly. Check the characters and try again.");
+  }
+}
+
+function triggerClearState() {
+  playChime('click');
+  showCustomConfirm(
+    "Reset application data?", 
+    "This operation will permanently wipe out all logged study time, schedules, accomplishments and settings back to their defaults. This action cannot be undone.",
+    () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      location.reload();
+    }
+  );
+}
+
+/* ================= INITIALIZATION ================= */
+function init(){
+  renderTodoSelects();
+  initSettingsUI();
+  
+  document.getElementById('planDate').value = todayISO();
+  document.getElementById('testDate').value = todayISO();
+  document.getElementById('todoDue').value = todayISO();
+  
+  const displayTitle = state.userName || 'Future Doctor';
+  document.getElementById('sidebarTitle').textContent = `${displayTitle}'s Study Den`;
+  document.getElementById('mobileHeaderTitle').textContent = `${displayTitle}'s Study Den`;
+  
+  recalculateDynamicStreaks();
+  renderGreeting();
+  renderTodo();
+  renderPlanner();
+  renderDashboard();
+  renderTests();
+  renderSwLog();
+  renderStreaksView();
+  updateActiveSkins();
+}
+
+function renderTodoSelects(){
+  fillSubjectSelect(document.getElementById('todoSubject'));
+  fillSubjectSelect(document.getElementById('planSubject'));
+}
+
+function uid(){ return Math.random().toString(36).slice(2,10); }
+
+window.onload = function() {
+  checkOnboarding();
+}
+</script>
+</body>
+</html>
