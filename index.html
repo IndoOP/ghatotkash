@@ -633,18 +633,23 @@ tr:last-child td{border-bottom:none;}
 <div class="custom-modal" id="onboardingModal">
   <div class="modal-content max-w-md">
     <div class="text-center mb-4">
-      <svg class="mx-auto w-24 h-24 mb-2"><use href="#ghatotkash"/></svg>
-      <h2 class="text-2xl font-bold">Welcome to the Study Den!</h2>
-      <p class="text-xs text-emerald-700 font-bold mt-1">Your premium companion-led NEET Prep station 🌻</p>
+      <div class="relative w-28 h-28 mx-auto mb-2 bg-amber-100 dark:bg-amber-950/50 rounded-full flex items-center justify-center border-2 border-dashed border-amber-400">
+        <svg class="w-24 h-24"><use href="#ghatotkash"/></svg>
+      </div>
+      <h2 class="text-2xl font-bold text-amber-950 dark:text-amber-100">Meet Ghatotkash! 🐘</h2>
+      <p class="text-xs text-emerald-700 font-extrabold mt-1">Your Sweet Baby Elephant Study Buddy! 🌻</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed px-4">
+        Say hello to <strong>Ghatotkash</strong>, the wise little baby elephant who is ready to organize your study sessions, track your streaks, and cheer you all the way to your NEET goal!
+      </p>
     </div>
     <div class="space-y-4 mb-6">
       <div>
-        <label class="block text-xs font-bold mb-1">What is your name, Future Doctor?</label>
-        <input type="text" id="onboardName" placeholder="Enter your name..." class="w-full text-base p-3 border rounded-xl" />
+        <label class="block text-xs font-bold mb-1 text-emerald-800 dark:text-emerald-300">What is your name, Future Doctor?</label>
+        <input type="text" id="onboardName" placeholder="Enter your name..." class="w-full text-base p-3 border rounded-xl text-black" />
       </div>
       <div>
-        <label class="block text-xs font-bold mb-1">Select Companion Color Theme</label>
-        <select id="onboardTheme" class="w-full text-sm p-3 border rounded-xl">
+        <label class="block text-xs font-bold mb-1 text-emerald-800 dark:text-emerald-300">Select Ghatotkash's Den Theme</label>
+        <select id="onboardTheme" class="w-full text-sm p-3 border rounded-xl text-black">
           <option value="theme-sunflower-sage">🌻 Sunflower & Sage (Traditional)</option>
           <option value="theme-ocean">🌊 Ocean Breeze (Fresh)</option>
           <option value="theme-midnight">🌌 Velvet Midnight (Dark Mode)</option>
@@ -652,7 +657,7 @@ tr:last-child td{border-bottom:none;}
       </div>
     </div>
     <div class="flex justify-end">
-      <button class="btn btn-primary w-full py-3" onclick="saveOnboarding()">Let's Study together!</button>
+      <button class="btn btn-primary w-full py-3" onclick="saveOnboarding()">Enter the Den with Ghatotkash!</button>
     </div>
   </div>
 </div>
@@ -734,7 +739,7 @@ tr:last-child td{border-bottom:none;}
         <h2 id="greetHeading">Hi there!</h2>
         <p id="greetDate"></p>
       </div>
-      <div class="ghatot-box animate-cozy-bounce" onclick="onMascotClick()">
+      <div class="ghatot-box animate-cozy-bounce" onclick="onMascotClick()" title="Click Ghatotkash the elephant for a quick chat!">
         <svg><use href="#ghatotkash"/></svg>
         <div class="speech" id="ghatotLine">Chalo, let's crush some NEET syllabus today!</div>
       </div>
@@ -749,7 +754,7 @@ tr:last-child td{border-bottom:none;}
           <div class="flex-1">
             <h4 class="font-bold text-base text-amber-900 dark:text-amber-200">Ghatotkash's Progress Diagnostic</h4>
             <p class="text-xs text-amber-800 dark:text-amber-300 mt-1">
-              Today's Focus Status Level: <strong class="text-sm text-yellow-700 dark:text-yellow-400" id="diagnosticLevel">Dreaming</strong>
+              Today's Focus Status Level: <strong class="text-xs text-amber-950 dark:text-amber-100 bg-amber-200/80 dark:bg-amber-900/60 px-2.5 py-0.5 rounded-md font-extrabold" id="diagnosticLevel">Dreaming</strong>
             </p>
             <div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full mt-3 overflow-hidden">
               <div id="diagnosticBar" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
@@ -2005,13 +2010,13 @@ function minutesToHM(mins){
 // Compute daily level based on current studied minutes
 function getDiagnosticLevelInfo(mins) {
   const levels = [
-    { min: 0, max: 29, label: "Dreaming 💤", desc: "Ghatotkash is waiting with a warm cup of tea! Let's log some minutes.", pct: 15 },
-    { min: 30, max: 59, label: "Sprouting / Nice Start 🌱", desc: "Ghatotkash is cheered up! A beautiful seedling begins.", pct: 35 },
-    { min: 60, max: 119, label: "Bloom / Good Work 🌿", desc: "Doing great! Ghatotkash is packing your medical bag.", pct: 55 },
-    { min: 120, max: 239, label: "Strong Trunk / Great Effort 🐘", desc: "Stellar! Ghatotkash is trumpet-cheering for you!", pct: 70 },
-    { min: 240, max: 359, label: "Stethoscope Ready / Awesome Grind 🩺", desc: "Incredible focus! You are flowing like a true healer.", pct: 85 },
-    { min: 360, max: 479, label: "Outstanding Scholar 🏆", desc: "Phenomenal! Ghatotkash is standing in awe of your dedication!", pct: 95 },
-    { min: 480, max: Infinity, label: "Legendary Doctor Status 🌟", desc: "Unstoppable! Ghatotkash is busy preparing your clinic keys!", pct: 100 }
+    { min: 0, max: 29, label: "Dreaming 💤", desc: "Ghatotkash the elephant is waiting with a warm cup of herbal tea! Let's log some minutes.", pct: 15 },
+    { min: 30, max: 59, label: "Sprouting / Nice Start 🌱", desc: "Ghatotkash is wiggling his ears! A beautiful study session has sprouted.", pct: 35 },
+    { min: 60, max: 119, label: "Bloom / Good Work 🌿", desc: "Doing great! Your little elephant buddy is packing your virtual stethoscope.", pct: 55 },
+    { min: 120, max: 239, label: "Strong Trunk / Great Effort 🐘", desc: "Stellar study focus! Ghatotkash is trumpet-cheering for you!", pct: 70 },
+    { min: 240, max: 359, label: "Stethoscope Ready / Awesome Grind 🩺", desc: "Incredible! Ghatotkash is holding up a flower for your amazing focus.", pct: 85 },
+    { min: 360, max: 479, label: "Outstanding Scholar 🏆", desc: "Phenomenal! Your elephant companion is dancing in awe of your dedication!", pct: 95 },
+    { min: 480, max: Infinity, label: "Legendary Doctor Status 🌟", desc: "Unstoppable! Ghatotkash is polishing your future hospital badge!", pct: 100 }
   ];
   return levels.find(l => mins >= l.min && mins <= l.max) || levels[0];
 }
